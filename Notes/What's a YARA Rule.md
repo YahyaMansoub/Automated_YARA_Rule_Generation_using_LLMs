@@ -1,8 +1,6 @@
 
 ---
 
----
-
 ### First Sight
 
 At first glance, YARA feels _deceptively simple_: you write a few **string patterns** and a **condition**, and suddenly you can tag files that “look like” a malware family.
