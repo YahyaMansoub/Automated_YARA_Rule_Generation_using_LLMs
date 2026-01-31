@@ -23,9 +23,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy Python requirements and install
-COPY requirements.txt /app/docker/requirements.txt
+COPY docker/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r /app/docker/requirements.txt
+    pip install --no-cache-dir -r /app/requirements.txt
 
 # Set Python to run in unbuffered mode (better for logging)
 ENV PYTHONUNBUFFERED=1
