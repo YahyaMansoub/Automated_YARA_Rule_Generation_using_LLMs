@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  yara-generator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: yara_llm_research
+    image: yara-llm-generator:latest
+    
+    # Mount project directories for live development
+    # Changes on host immediately reflected in container
+    volumes:
+      - ./src:/app/src
+      - ./scripts:/app/scripts
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./research:/app/research
+    
+    # Keep container running for interactive development
+    stdin_open: true
+    tty: true
+    
+    # Working directory inside container
+    working_dir: /app
