@@ -1,0 +1,14 @@
+# Python
+*.pyc
+__pycache__/
+
+# Environment variables
+.env
+src/analysis/.env
+
+# Output and data
+outputs/
+data/
+
+# VSCode
+.vscode/
