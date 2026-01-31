@@ -23,7 +23,11 @@ Automated_YARA_Rule_Generation_using_LLMs/
 │
 ├── data/                   # All input and processed data (empty for now)
 │
-├── docker/                 # Docker environment configuration (empty for now)
+├── docker/                 # Docker environment configuration
+│   ├── Dockerfile          # Container definition
+│   └── requirements.txt    # Python dependencies
+│
+├── docker-compose.yml      # Docker orchestration
 │
 ├── outputs/                # Generated artifacts (empty for now)
 │
@@ -43,7 +47,26 @@ Automated_YARA_Rule_Generation_using_LLMs/
 
 ---
 
+## Testing
+
+### Docker Environment
+```bash
+# Build and run
+docker-compose up --build
+
+# Access container
+docker exec -it yara_llm_research bash
+
+# Verify setup
+python --version            # ✓ Python 3.11.14
+yara --version              # ✓ YARA 4.5.2
+python -c "import pefile, yara, jsonlines; print('All packages OK')"  # ✓
+```
+
+---
+
 ## Task Tracking
 
 ### ✅ Completed
 - [x] Initial repository structure created
+- [x] Docker environment setup and tested
