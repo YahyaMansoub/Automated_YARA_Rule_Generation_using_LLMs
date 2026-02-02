@@ -1,0 +1,44 @@
+{
+  "sha256": "1a0a2fd546e3c05e15b2db3b531cb8e8755641f5f1c17910ce2fb7bbce2a05b7",
+  "sha1": "c5b7d47aef3bd33a24293138fcba3a5ff286c2a8",
+  "md5": "c9c341eaf04c89933ed28cbc2739d325",
+  "sha3_384": "9b20ac1fb40601017e483f7bf35617f1c8a62fd8f65d2434b1af6e2c7e672828ad344ac2a93aa8f7559368400a5344bd",
+  "file_name": "satan.bin",
+  "file_size": 189337,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2021-08-13 08:59:38",
+  "last_seen": "2021-08-17 04:52:21",
+  "signature": null,
+  "tags": [
+    "exe",
+    "Ransom.Satan"
+  ],
+  "imphash": "65e9607e6f28a7852bb41a6e2e439a92",
+  "tlsh": "T11B04F17CB5005DE9E75E2237DAA5BCBC03B70911E98A58C551D87F8221F33B5FE42A0A",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:H8SIBtQnE7OhssdWJ5jy392aCmCbBq0ryEbh/Wl7hqU6Q4NJ15xgDbvSY5thfRb3:c7qvhssdu5jyYaCmCQVE6hqUI5sb9Rb3",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Ransomware.Satan-5713061-0"
+    ],
+    "downloads": "174",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "milannshrestga",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2017-05-22",
+  "downloads": "174",
+  "uploads": "2"
+}

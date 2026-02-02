@@ -1,0 +1,49 @@
+{
+  "sha256": "70e1d2fba60a7d20e531b09ff328fef21b82bb7e87d78a48f964d82c7dd2680f",
+  "sha1": "04a3fdf64b80099623856bc5bef35af2fa55601c",
+  "md5": "a5fb8563ce0eced343a7b9a3b4a6d915",
+  "sha3_384": "a403d69db12007f81df665549d7861950080760f0dfef86be871db0c6e5dc40bb881d61162477309960303c40479799f",
+  "file_name": "iceix_1.1.5.0.vir",
+  "file_size": 259584,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:50:44",
+  "last_seen": null,
+  "signature": "ZeuS",
+  "tags": [
+    "iceix",
+    "ZeuS"
+  ],
+  "imphash": "e58ab46f2a279ded0846d81bf0fa21f7",
+  "tlsh": "E24412F3C71195CAE91EDE7954B68F520AB1EB39D281132239C8EB6B78333121439E57",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:UxXwNJIG3YmgtpwknC4SY0fnJBA0+9FsEpkKBFa:/13YmgtznQnJpADR3a",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "PUA.Win.Packer.Upolyx-12",
+      "PUA.Win.Packer.Upx-4",
+      "PUA.Win.Packer.Upx-48",
+      "PUA.Win.Packer.Upx-6",
+      "Win.Trojan.Generic-42",
+      "Win.Trojan.Zbot-17499"
+    ],
+    "downloads": "1465",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2011-10-15",
+  "downloads": "1465",
+  "uploads": "1"
+}

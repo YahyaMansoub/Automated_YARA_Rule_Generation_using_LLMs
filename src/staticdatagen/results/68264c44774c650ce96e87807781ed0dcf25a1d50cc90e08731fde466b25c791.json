@@ -1,0 +1,46 @@
+{
+  "sha256": "68264c44774c650ce96e87807781ed0dcf25a1d50cc90e08731fde466b25c791",
+  "sha1": "5d87ef3c00ccce0885158a1029eb751b1f615b2f",
+  "md5": "2f7d8654ed24dc7e0b29431ec41abbf9",
+  "sha3_384": "ed102127fe8ca1e970229ff0d65ce0f98931be01e20d7a47e186392b626d433cd72483f7254b8e5059728fb579d5a2a0",
+  "file_name": "pandabanker_2.6.4.vir",
+  "file_size": 454656,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:49:44",
+  "last_seen": "2024-08-28 13:55:05",
+  "signature": "PandaZeuS",
+  "tags": [
+    "AdvancedPersistentThreat",
+    "pandabanker",
+    "PandaZeuS"
+  ],
+  "imphash": "82849f0a4ebf1eb30b9a236c2b8117eb",
+  "tlsh": "1FA4AE31B2D1FC72C42200B54DB1A7996ABFBC205735429B7B901F2A8BF77917221F99",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "12288:Ng97xWb9arM4DTETZKXFy16ti+sY0IBHyFw+:xMrMwoKVyM7g",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "PUA.Win.Downloader.Aiis-6803892-0",
+      "SecuriteInfo.com.Atros7.DFU.7622.28522.UNOFFICIAL"
+    ],
+    "downloads": "1917",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2018-02-21",
+  "downloads": "1917",
+  "uploads": "2"
+}

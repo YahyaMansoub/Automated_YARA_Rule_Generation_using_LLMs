@@ -1,0 +1,43 @@
+{
+  "sha256": "7c73619ff8d5e4ed3b29b7ae71a69602df4071fd8c1029f9674e9978cdc03de9",
+  "sha1": "b3668d82afdbf2995c4195973525b0b00b8e21b1",
+  "md5": "03915a1f03df164f48ac4dfd04d9c2c4",
+  "sha3_384": "1ca4daf98a09849c4fa9dbb882cb22f6980218bde5c6ee9ba3492810c25e6a8139e67e24578dc143f36ec3307c2c3866",
+  "file_name": "zloader_1.7.1.0.vir",
+  "file_size": 3060224,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:25:38",
+  "last_seen": null,
+  "signature": "ZLoader",
+  "tags": [
+    "zloader"
+  ],
+  "imphash": "65c9087f103e78cee79f2a030d21dd4d",
+  "tlsh": "C9E5334F1AB7DBE0C96903723E56E8D5118F319982B256E6E41E4C7243AF231234EFD9",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "49152:xXn6BEO9IBuoZUyq2SnaCQRjQF6/+0WzsoQOk6SdDt6DF5/iE7AnEX:5TO9IBXxqbnaCQN/R8QXvdMF5/TIEX",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Generic_s.IMM.13010.13208.UNOFFICIAL"
+    ],
+    "downloads": "87",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2016-07-20",
+  "downloads": "87",
+  "uploads": "1"
+}

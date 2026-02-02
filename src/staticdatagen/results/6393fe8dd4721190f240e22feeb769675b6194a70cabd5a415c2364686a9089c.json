@@ -1,0 +1,53 @@
+{
+  "sha256": "6393fe8dd4721190f240e22feeb769675b6194a70cabd5a415c2364686a9089c",
+  "sha1": "29d6161522c7f7f21b35401907c702bddb05ed47",
+  "md5": "8baa9b809b591a11af423824f4d9726a",
+  "sha3_384": "b29194a87edb4b6cec6086a05984f982174ea62311b7e5b23eaca6cd5d9df8ebd584d69edda509e2b3b626cfc5e81d69",
+  "file_name": "29D6161522C7F7F21B35401907C702BDDB05ED47.bin",
+  "file_size": 96535,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2022-11-19 11:51:42",
+  "last_seen": null,
+  "signature": "Geodo",
+  "tags": [
+    "exe",
+    "Geodo"
+  ],
+  "imphash": "2577f052411e1fa2ad745743e50cc2fa",
+  "tlsh": "T10193BE12EB6DC825F6664732B66115EBF232B8221D158D3B0D47FA2D0A3135E782673F",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "1536:8gVgsgm8VUWq8qt3jhOrpOlVPac2xK2uypKG4lvhGnyVUEom2OEKI:/avzbqTOrpOyc2xKZbcnyVUEof7KI",
+  "dhash_icon": "c4c4c4ccfcc4f630",
+  "magika": null,
+  "trid": [
+    "88.6% (.EXE) Win32 Executable Microsoft Visual Basic 6 (82067/2/8)",
+    "4.8% (.EXE) Win32 Executable (generic) (4505/5/1)",
+    "2.1% (.EXE) OS/2 Executable (generic) (2029/13)",
+    "2.1% (.EXE) Generic Win/DOS Executable (2002/3)",
+    "2.1% (.EXE) DOS Executable Generic (2000/1)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Trojan.Agent-1280578",
+      "Win.Trojan.Emotet-6799923-0",
+      "Win.Trojan.Emotet-9769817-0",
+      "Win.Trojan.Emotet-9769818-0"
+    ],
+    "downloads": "219",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "anonymous",
+  "anonymous": 1,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2015-03-31",
+  "downloads": "219",
+  "uploads": "1"
+}

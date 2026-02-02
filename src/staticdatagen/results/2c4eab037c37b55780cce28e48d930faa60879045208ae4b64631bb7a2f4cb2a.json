@@ -1,0 +1,43 @@
+{
+  "sha256": "2c4eab037c37b55780cce28e48d930faa60879045208ae4b64631bb7a2f4cb2a",
+  "sha1": "8a5ee36f1d0fe4925c261a4e667312dff38b6d3b",
+  "md5": "f24384228fb49f9271762253b0733123",
+  "sha3_384": "181b514d58a8a82f508552aaf7a9cd142a7df5f33413f99f7a212d728793813cbff989d7d9113ea8523b0698c6d71037",
+  "file_name": "2c4eab037c37b55780cce28e48d930faa60879045208ae4b64631bb7a2f4cb2a",
+  "file_size": 81232,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-10-24 21:05:05",
+  "last_seen": "2020-10-24 21:56:46",
+  "signature": "TrickBot",
+  "tags": [
+    "TrickBot"
+  ],
+  "imphash": "1eb4077b51d8f882d3b8aa39408d55c6",
+  "tlsh": "68835A12B9A00179FEF38130B5BEF259D4BD95251B189ADF57F4AD852D30AC27A382C3",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "1536:D6xjJ1ft7DEFogMjXHdp9Bi4SKLsKDO0yF5NnlGGQXAT:exjfxD0ogMjXHdp9Bi4SbKDOlNn/2AT",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Trojan.DownLoader22.63830.17385.4249.UNOFFICIAL"
+    ],
+    "downloads": "153",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "Seifreed",
+  "anonymous": 0,
+  "csv_family": "Trickbot",
+  "csv_type": "banker",
+  "csv_date": "2016-10-14",
+  "downloads": "153",
+  "uploads": "2"
+}

@@ -1,0 +1,65 @@
+{
+  "sha256": "447a57b8ca984ee2d39cfe7e879a2a79bd6382d025f733a7553da87a4b1761c7",
+  "sha1": "88dd0ac77bdb9185d3b776b56417ad7c88bd00c9",
+  "md5": "4f3c004357eb16da63c02cd415c9953a",
+  "sha3_384": "9556d2d68dfbba31d49ea0b25fee6dd1c056367c0b885ab0d38e0e059a87e20a7df3f7568ef7057751df4a3409c4f9ed",
+  "file_name": "88dd0ac77bdb9185d3b776b56417ad7c88bd00c9",
+  "file_size": 356352,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2022-11-30 09:28:29",
+  "last_seen": null,
+  "signature": "Heodo",
+  "tags": [
+    "Emotet",
+    "exe",
+    "Heodo"
+  ],
+  "imphash": "436bf7ddf64305c0facbb578aa21a942",
+  "tlsh": "T139749D12F790D432C1A210354FD6EB99B2F6E6508F639B8373A00B5D6E745C6CB3A366",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:Th6URLisFqfZLFd+Vc9DbHOwN4q8nD8M+YRhvZMFMWw1:F6aHFqfZLFsc9X4q84OhvZ8M",
+  "dhash_icon": "71787666b099f939",
+  "magika": null,
+  "trid": [
+    "48.8% (.EXE) Win32 Executable MS Visual C++ (generic) (31206/45/13)",
+    "16.4% (.EXE) Win64 Executable (generic) (10523/12/4)",
+    "10.2% (.DLL) Win32 Dynamic Link Library (generic) (6578/25/2)",
+    "7.8% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+    "7.0% (.EXE) Win32 Executable (generic) (4505/5/1)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Trojan.Emotet-7339491-0",
+      "Win.Trojan.Emotet-7339492-0"
+    ],
+    "downloads": "335",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "BitcoinAddress",
+      "author": "Didier Stevens (@DidierStevens)",
+      "description": "Contains a valid Bitcoin address",
+      "reference": null
+    },
+    {
+      "rule_name": "pdb_YARAify",
+      "author": "@wowabiy314",
+      "description": "PDB",
+      "reference": null
+    }
+  ],
+  "reporter": "EstisRemiel",
+  "anonymous": 0,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2019-10-15",
+  "downloads": "335",
+  "uploads": "1"
+}

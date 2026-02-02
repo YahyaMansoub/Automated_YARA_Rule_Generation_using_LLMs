@@ -1,0 +1,44 @@
+{
+  "sha256": "5782c7ade207fd4415c35bd1e98bad7c3fcaef206fa60f142b8d1062e7103670",
+  "sha1": "4e6169ef0a6dfc2c8253540362f93fedd06774c6",
+  "md5": "5c47e3ed6dea436b0f99141bb5799fa9",
+  "sha3_384": "3f46efeed314b9c1c0a6e72e3d9b189c9e08cb89cb5187be71586e15f1b56bf55f58a89fde2dff4c03d230a02c69cbc6",
+  "file_name": "pandabanker_2.6.5.vir",
+  "file_size": 193536,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:47:08",
+  "last_seen": null,
+  "signature": "PandaZeuS",
+  "tags": [
+    "pandabanker",
+    "PandaZeuS"
+  ],
+  "imphash": "5343944773d45e10e0a85e9f2149ad24",
+  "tlsh": "0114BE3767A44FCCEEF68E790931C2BD11DAB9544A40861A15F9AC1BBD221493FECCD8",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:wylW0Mr8aUdNC9X6/UNYowuGdfbBEo2ySi3IEfzhJ2PpfTtq3Z1XXZE7dMlu:wRrkdk9X6/UCJfbBuySNwhJ2f4ZBpE7G",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Trojan.PWS.Panda.13315.7650.1096.UNOFFICIAL"
+    ],
+    "downloads": "1911",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2018-03-14",
+  "downloads": "1911",
+  "uploads": "1"
+}

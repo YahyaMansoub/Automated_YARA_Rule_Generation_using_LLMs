@@ -1,0 +1,49 @@
+{
+  "sha256": "19d32c1fc7c6fa9a5924aeb6ce69d8e5211c3e458eb51178171e0c75f129c48a",
+  "sha1": "72029dca348d3fa4faa43d9999fa1b744bb559cd",
+  "md5": "3706da30e1fc51212ae95aff2fae57ad",
+  "sha3_384": "dd997a96d353c24bd7fa7367521be7335ad56b4a1d4137500618e94ad9cd2d215d03173600fe1af3d57e2f16e44675f9",
+  "file_name": "uncategorized_9.0.0.2.vir",
+  "file_size": 229900,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:43:41",
+  "last_seen": null,
+  "signature": "ZeuS",
+  "tags": [
+    "uncategorized",
+    "ZeuS"
+  ],
+  "imphash": "0add58d13d71b6a9b33bc440e61036b5",
+  "tlsh": "09242210BBD468C3D3E844347B2B8FADAE856A75461F0461EA838AF594F4543BA4CFF4",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:bPWPdA/okhkF87ry1L7FTfiffjvHlmlt6Y5mJZmnDin:TH/xKYkPFDIJIH5mj4i",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "PUA.Win.Packer.Upolyx-12",
+      "PUA.Win.Packer.Upx-4",
+      "PUA.Win.Packer.Upx-49",
+      "PUA.Win.Packer.Upx-6",
+      "PUA.Win.Packer.UpxProtector-1",
+      "SecuriteInfo.com.PSW.Generic10.HHW.UNOFFICIAL"
+    ],
+    "downloads": "736",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2012-08-11",
+  "downloads": "736",
+  "uploads": "1"
+}

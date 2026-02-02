@@ -1,0 +1,66 @@
+{
+  "sha256": "6de788187b9a790f0a378b94f02582e1453d4f77f5ac4c742c7ffc4bef0ea157",
+  "sha1": "61c0153ba8ce4f5ee6ec250170e444c8d71b9754",
+  "md5": "d5211c4a48e39cb9550ab0e78875c2f1",
+  "sha3_384": "9b93da73f345f15eabab1b379be0f9645ce03da438e4603ee0f432698fdad29478c961f4acd456e6000ffaf459615a79",
+  "file_name": "61c0153ba8ce4f5ee6ec250170e444c8d71b9754",
+  "file_size": 348851,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2022-11-30 09:23:13",
+  "last_seen": null,
+  "signature": "Heodo",
+  "tags": [
+    "Emotet",
+    "exe",
+    "Heodo"
+  ],
+  "imphash": "436bf7ddf64305c0facbb578aa21a942",
+  "tlsh": "T1BB749D03BBD0D532C2A355310FD6DB9972F6E2508E668B8372D00B1D6E759C2CB36766",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:x95bkDpcaVh2bo7cIG0MHCT4f6D5vGzjjC+ztDxiFk3k8T+rWwn7:35WWaVh2boFGgcCD5ezj2wFWk3k8TA",
+  "dhash_icon": "71787666b099f939",
+  "magika": null,
+  "trid": [
+    "48.8% (.EXE) Win32 Executable MS Visual C++ (generic) (31206/45/13)",
+    "16.4% (.EXE) Win64 Executable (generic) (10523/12/4)",
+    "10.2% (.DLL) Win32 Dynamic Link Library (generic) (6578/25/2)",
+    "7.8% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+    "7.0% (.EXE) Win32 Executable (generic) (4505/5/1)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Trojan.Emotet-7339491-0",
+      "Win.Trojan.Emotet-7339492-0",
+      "Win.Trojan.Emotet-7339731-0"
+    ],
+    "downloads": "243",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "BitcoinAddress",
+      "author": "Didier Stevens (@DidierStevens)",
+      "description": "Contains a valid Bitcoin address",
+      "reference": null
+    },
+    {
+      "rule_name": "pdb_YARAify",
+      "author": "@wowabiy314",
+      "description": "PDB",
+      "reference": null
+    }
+  ],
+  "reporter": "EstisRemiel",
+  "anonymous": 0,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2019-10-15",
+  "downloads": "243",
+  "uploads": "1"
+}

@@ -1,0 +1,43 @@
+{
+  "sha256": "05fe1601534d962e745acf8c0c577a2dbf87be8e62ea6672be043605d5906716",
+  "sha1": "63025be073538fbe61af35e70ae22918bfc172e5",
+  "md5": "c780cfbc40a338933120ec9efd6d6a0a",
+  "sha3_384": "965f51a9fbcc5d78b03b9bb9a254beff9655ac3291161cfae692c77063782d8633ac0851c079750ff3a8dc654791622d",
+  "file_name": "vmzeus_3.3.1.0.vir",
+  "file_size": 307200,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 17:35:17",
+  "last_seen": "2020-07-19 19:20:28",
+  "signature": "VMZeuS",
+  "tags": [
+    "vmzeus"
+  ],
+  "imphash": "5b5380ea43f32728ad9bb514a8ba8893",
+  "tlsh": "C664E100C80C5EADCA2706B313A24C13258AEC6F95D036336EDB75A57E35AFED79425B",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:I0tWlll+9AtQvsp5efpNZ8ZCiKldYiXCDhCR448Vm:Iy9Zsp5MDiKgiXW44RV",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Trojan.Mstyle-8"
+    ],
+    "downloads": "103",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2013-11-19",
+  "downloads": "103",
+  "uploads": "2"
+}

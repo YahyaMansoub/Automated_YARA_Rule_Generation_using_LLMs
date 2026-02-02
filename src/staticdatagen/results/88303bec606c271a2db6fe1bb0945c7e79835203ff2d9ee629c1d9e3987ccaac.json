@@ -1,0 +1,44 @@
+{
+  "sha256": "88303bec606c271a2db6fe1bb0945c7e79835203ff2d9ee629c1d9e3987ccaac",
+  "sha1": "097e29c2e634d1f96cacc74d2b1df75274e0f42c",
+  "md5": "346e9d511e4c14e37bd6b6241637d0d1",
+  "sha3_384": "0c216334c67e3b3b1918f510ecead8945683f85c7e35f35fa99a026e4decfd02cab2432592340b51628175b287e4f3c7",
+  "file_name": "uncategorized_0.0.0.1.vir",
+  "file_size": 113664,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:23:49",
+  "last_seen": null,
+  "signature": "ZeuS",
+  "tags": [
+    "uncategorized",
+    "ZeuS"
+  ],
+  "imphash": "be9643a4bc6eef5921010b90d101b179",
+  "tlsh": "BBB3F122C4932D1BC002FEF1478A86D87B7D7F52D87885D77AC937B0890EC851ED9A5A",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "1536:q2/qtALjRGewbM2EGKpMoTtxEzftsonSo3ucqzeJZ7goni3wFL5q0xSuRszelW:qTA/RGbM2hh6etjnH3/tLXni65HU",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Win32.Cryptor.7245.16832.19090.UNOFFICIAL"
+    ],
+    "downloads": "112",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2012-11-23",
+  "downloads": "112",
+  "uploads": "1"
+}

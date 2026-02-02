@@ -1,0 +1,41 @@
+{
+  "sha256": "9640b51c7d54a8339f2cf5806795d7be356ea74780c4271767b03e37d2c33b49",
+  "sha1": "a12d11ad35e55d0c67266e6efc839a7c40e73578",
+  "md5": "5b05fc37af1b62932d173a53555e4b55",
+  "sha3_384": "763fefebe9273034e8529d06206c034a3c74f1dd1c1f2abdbf73cee7ae4250eb1e717e6af5c8c76b2a0df51f40e5f4c6",
+  "file_name": "5b05fc37af1b62932d173a53555e4b55",
+  "file_size": 71168,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-10-25 07:53:13",
+  "last_seen": null,
+  "signature": "Heodo",
+  "tags": null,
+  "imphash": "",
+  "tlsh": "4C637C06E70BC06AF58251BEB15AF7BB1120A638436564FFBAC35994E4407E172F4F8B",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "1536:XllvuvLN4BQa2eEjv7B5rEkDJmloszwWxFxK/b7WjMzb2xJsqpWN7:XvvuvpvdbDFgljzwWnxK/b7WjMzbisq0",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Trojan.AgentWDCR.OYV.15887.29804.UNOFFICIAL"
+    ],
+    "downloads": "66",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "Seifreed",
+  "anonymous": 0,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2018-10-02",
+  "downloads": "66",
+  "uploads": "1"
+}

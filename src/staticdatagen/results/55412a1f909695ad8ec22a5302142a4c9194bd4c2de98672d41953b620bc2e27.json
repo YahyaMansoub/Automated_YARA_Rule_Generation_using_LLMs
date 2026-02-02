@@ -1,0 +1,49 @@
+{
+  "sha256": "55412a1f909695ad8ec22a5302142a4c9194bd4c2de98672d41953b620bc2e27",
+  "sha1": "d37159f02d5c6ab273edb92eb159f05d286c9d0a",
+  "md5": "16374c7a87c60d8c0faefcc168785af6",
+  "sha3_384": "36f57066f8d52eddee83b023475abbd8ce07cab595ec1bb13dffbbdfc4f028c1abe6073d666ef3a51087ed5286ff44ef",
+  "file_name": "zeus 2_2.0.4.0.vir",
+  "file_size": 202274,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 17:14:26",
+  "last_seen": "2020-07-19 19:13:18",
+  "signature": "ZeuS",
+  "tags": [
+    "ZeuS",
+    "zeus 2"
+  ],
+  "imphash": "45de74cc0535fec1de18d0fe854c4d4c",
+  "tlsh": "4614B0373AA08263D4E876775FA0FE7205B7F40193A6892FA54194A49037AD7E307F27",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:ySBWedwMCxGLCGtyx1x1CQifypx60NPm2iKNlgBac:ySBWe2MCQGGb/qS0RmZSyBx",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "PUA.Win.Packer.AcprotectUltraprotect-1",
+      "PUA.Win.Packer.Embedpe-3",
+      "PUA.Win.Packer.Ep-7",
+      "PUA.Win.Packer.PrivateExeProte-16",
+      "Win.Spyware.Zbot-1282",
+      "Win.Trojan.Zbot-9646"
+    ],
+    "downloads": "121",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2016-06-11",
+  "downloads": "121",
+  "uploads": "2"
+}

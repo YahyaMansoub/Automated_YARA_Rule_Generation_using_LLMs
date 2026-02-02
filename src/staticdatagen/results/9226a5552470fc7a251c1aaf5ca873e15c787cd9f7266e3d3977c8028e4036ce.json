@@ -1,0 +1,58 @@
+{
+  "sha256": "9226a5552470fc7a251c1aaf5ca873e15c787cd9f7266e3d3977c8028e4036ce",
+  "sha1": "9ce76256d7325af2e34f6c8f58db413c5d43f6fe",
+  "md5": "12cffe89f637a3c6a0c1146acc676727",
+  "sha3_384": "90843205717b6914bb680c46dd5510c78a6ad7e2442c9e1054b8d179d9d956f87de10b3d5f0ac4848026118d26fd35da",
+  "file_name": "9ce76256d7325af2e34f6c8f58db413c5d43f6fe",
+  "file_size": 266240,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2022-11-30 09:19:02",
+  "last_seen": null,
+  "signature": "Heodo",
+  "tags": [
+    "Emotet",
+    "exe",
+    "Heodo"
+  ],
+  "imphash": "19be54b557c67db6c929c4402afa7434",
+  "tlsh": "T1B444CF26B1C1CE76E84500790C56575ABFFFD1285F30A9C3E3140AEAAED8AD3D53225A",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:/xTuGaG5aUYl8xJElSNtWK4P+Ni9eqtVyxsr60CzVAOYF7rXJ+7ouJ:pThx5aUYl8QlSNkWirtVyQ60Cpc7",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": [
+    "47.3% (.EXE) Win32 Executable MS Visual C++ (generic) (31206/45/13)",
+    "15.9% (.EXE) Win64 Executable (generic) (10523/12/4)",
+    "9.9% (.DLL) Win32 Dynamic Link Library (generic) (6578/25/2)",
+    "7.6% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+    "6.8% (.EXE) Win32 Executable (generic) (4505/5/1)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Trojan.Emotet-7332612-0"
+    ],
+    "downloads": "227",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "BitcoinAddress",
+      "author": "Didier Stevens (@DidierStevens)",
+      "description": "Contains a valid Bitcoin address",
+      "reference": null
+    }
+  ],
+  "reporter": "EstisRemiel",
+  "anonymous": 0,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2019-10-11",
+  "downloads": "227",
+  "uploads": "1"
+}

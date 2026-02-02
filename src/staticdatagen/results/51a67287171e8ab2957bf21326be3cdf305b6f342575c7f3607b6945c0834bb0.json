@@ -1,0 +1,41 @@
+{
+  "sha256": "51a67287171e8ab2957bf21326be3cdf305b6f342575c7f3607b6945c0834bb0",
+  "sha1": "e21645c262a31b7359fb79006633f1a0689fbab5",
+  "md5": "864aee05343c1680714281167809f8a5",
+  "sha3_384": "9d5b944396ffceecf0cadec8ba4691b2cb9c83821221380e77f3145bd0a8b81dbe72bea9d80eac13a3cb883762f5dc67",
+  "file_name": "51a67287171e8ab2957bf21326be3cdf305b6f342575c7f3607b6945c0834bb0",
+  "file_size": 163840,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-06-03 15:04:37",
+  "last_seen": null,
+  "signature": null,
+  "tags": [
+    "Trickbot"
+  ],
+  "imphash": "66342a22a42fc7b18d2ed69b4ef16b8c",
+  "tlsh": "69F30A1AF607D0F8C55791F0AA8FE7AB78907D244035BEA9E7C00D1FFA32D864A35A15",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:Xj90Kfnp7ebq5R7/7uhmzyfLGpLFGp73Q9vh:Xj++y6/jOipLFGtmvh",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": null,
+    "downloads": "71",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "raashidbhatt",
+  "anonymous": 0,
+  "csv_family": "Trickbot",
+  "csv_type": "banker",
+  "csv_date": "2019-09-24",
+  "downloads": "71",
+  "uploads": "1"
+}

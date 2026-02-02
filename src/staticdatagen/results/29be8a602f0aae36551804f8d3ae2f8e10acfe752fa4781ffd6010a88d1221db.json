@@ -1,0 +1,99 @@
+{
+  "sha256": "29be8a602f0aae36551804f8d3ae2f8e10acfe752fa4781ffd6010a88d1221db",
+  "sha1": "ba578b8c81cd8c8e8d78bf05a6fe6014c6055ef4",
+  "md5": "da3ab3ae1a05f4f223cbb3664309f929",
+  "sha3_384": "1818131b9c67fcde48690ffc83f477e406bd3859d46ff8a8f5b75e57cd0206e6477d9d7292fb3e78b23ff73d776a57bf",
+  "file_name": "29BE8A602F0AAE36551804F8D3AE2F8E10ACFE752FA47.exe",
+  "file_size": 491520,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2021-10-30 09:47:02",
+  "last_seen": null,
+  "signature": "Loki",
+  "tags": [
+    "exe",
+    "Loki"
+  ],
+  "imphash": "b23831bf397b47a2ccaab7e0c512b31f",
+  "tlsh": "T182A4A069B697A9C2E480513F33BFA7E2AE56163F46001F7A48E30344E93185DBF1E635",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "12288:7ung7kxIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIl:agwxIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+  "dhash_icon": "f4e8dcdca48cccfc",
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Trojan.PWS.Stealer.21154.8736.29489.UNOFFICIAL"
+    ],
+    "downloads": "284",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "INDICATOR_SUSPICIOUS_Binary_References_Browsers",
+      "author": "ditekSHen",
+      "description": "Detects binaries (Windows and macOS) referencing many web browsers. Observed in information stealers.",
+      "reference": ""
+    },
+    {
+      "rule_name": "INDICATOR_SUSPICIOUS_EXE_Referenfces_File_Transfer_Clients",
+      "author": "ditekSHen",
+      "description": "Detects executables referencing many file transfer clients. Observed in information stealers",
+      "reference": ""
+    },
+    {
+      "rule_name": "INDICATOR_SUSPICIOUS_GENInfoStealer",
+      "author": "ditekSHen",
+      "description": "Detects executables containing common artifcats observed in infostealers",
+      "reference": ""
+    },
+    {
+      "rule_name": "infostealer_loki",
+      "author": "",
+      "description": "",
+      "reference": ""
+    },
+    {
+      "rule_name": "infostealer_xor_patterns",
+      "author": "jeFF0Falltrades",
+      "description": "The XOR and string patterns shown here appear to be unique to certain information-stealing malware families, namely LokiBot and Pony/Fareit. The XOR patterns were observed in a several loaders and payloads for LokiBot, but have also appeared (less frequently) in Pony/Fareit loaders and samples. The two accompanying rules below can be used to further classify the final payloads.",
+      "reference": ""
+    },
+    {
+      "rule_name": "Loki",
+      "author": "kevoreilly",
+      "description": "Loki Payload",
+      "reference": ""
+    },
+    {
+      "rule_name": "Lokibot",
+      "author": "JPCERT/CC Incident Response Group",
+      "description": "detect Lokibot in memory",
+      "reference": "internal research"
+    },
+    {
+      "rule_name": "STEALER_Lokibot",
+      "author": "Marc Rivero | McAfee ATR Team",
+      "description": "Rule to detect Lokibot stealer",
+      "reference": ""
+    },
+    {
+      "rule_name": "win_lokipws_auto",
+      "author": "Felix Bilstein - yara-signator at cocacoding dot com",
+      "description": "Detects win.lokipws.",
+      "reference": ""
+    }
+  ],
+  "reporter": "abuse_ch",
+  "anonymous": 0,
+  "csv_family": "Lokibot",
+  "csv_type": "pws",
+  "csv_date": "2018-02-20",
+  "downloads": "284",
+  "uploads": "1"
+}

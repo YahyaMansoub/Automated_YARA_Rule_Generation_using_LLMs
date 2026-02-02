@@ -1,0 +1,57 @@
+{
+  "sha256": "13b7f376d27ce6de51165613f7faf54350e0fbd2c50b509df1bdc3704e26808f",
+  "sha1": "1a2e35d2e7995fbfef439de6b6b19c8bd92f6be1",
+  "md5": "abfb37bce2754cc41908cf5b7de010a7",
+  "sha3_384": "1d4f6ae5a2acd24d50fe430807b44dd0897be485b9c1d3fd7359a8a29d6cefd4c37b736c30a88349289873822d972061",
+  "file_name": "13B7F376D27CE6DE51165613F7FAF54350E0FBD2C50B5.exe",
+  "file_size": 712704,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2023-02-11 21:10:21",
+  "last_seen": "2023-02-11 22:28:45",
+  "signature": "Loki",
+  "tags": [
+    "exe",
+    "Loki"
+  ],
+  "imphash": "b7082d2ef50ad9c72d019e1ed569c4d8",
+  "tlsh": "T11FE47C22B3E08432F227153ADC1B57F4D935BD10AA29589B2BE47E4CAF3768037652D7",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "12288:xkpU/KVU3rXqfhRg5sPK2b4U4a4/1IJGL5aML8QmRuoJWAajyHucbNtixdiViVi:eGkU3rX9GpLS9hY88Qm13H",
+  "dhash_icon": "13234b1b63595965",
+  "magika": null,
+  "trid": [
+    "33.0% (.EXE) Win32 Executable Delphi generic (14182/79/4)",
+    "30.5% (.SCR) Windows screen saver (13097/50/3)",
+    "10.5% (.EXE) Win32 Executable (generic) (4505/5/1)",
+    "6.9% (.MZP) WinArchiver Mountable compressed Archive (3000/1)",
+    "4.8% (.EXE) Win16/32 Executable Delphi generic (2072/23)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Trojan.Delf.FareIt.Gen.RGW@ceQHn3ci.18481.25041.UNOFFICIAL"
+    ],
+    "downloads": "230",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "shellcode",
+      "author": "nex",
+      "description": "Matched shellcode byte patterns",
+      "reference": null
+    }
+  ],
+  "reporter": "abuse_ch",
+  "anonymous": 0,
+  "csv_family": "Lokibot",
+  "csv_type": "pws",
+  "csv_date": "2018-10-18",
+  "downloads": "230",
+  "uploads": "2"
+}

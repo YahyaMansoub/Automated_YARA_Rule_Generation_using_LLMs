@@ -1,0 +1,44 @@
+{
+  "sha256": "0fd0fedc1c314629e83f3e2ef6867e5cbaf15c4bd6235a8d9fadfc79bd441611",
+  "sha1": "79230e747bce5553f8ecb011ed2cc27019156e6d",
+  "md5": "53f5409ca57ffd734074ce61a247e714",
+  "sha3_384": "f7fcb878d67fd5e2e908a74d9ecf27260eba977e13fec2aab1a82e606ae43aa5b8591a3b2fdd19bfa54ff5a412b337a6",
+  "file_name": "zeus 2_2.0.8.9.vir",
+  "file_size": 444770,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 17:21:36",
+  "last_seen": "2020-07-19 19:15:39",
+  "signature": "ZeuS",
+  "tags": [
+    "ZeuS",
+    "zeus 2"
+  ],
+  "imphash": "a8e1f465af4b087abe0576455854d947",
+  "tlsh": "2D94CF1A72D4CA32D67712300E75AA6E97BBBAB04E2F998763840E4E0F719D3173D351",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:ndUtEL3J/P3uqHCs7l86KattFakx68+0+Go0nm9IMGPXXX5+Vp2gxw0Z:ndUtELpP3uGN7l8TaI8630nme5gJxrZ",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Generic_r.MXL.15539.7311.UNOFFICIAL"
+    ],
+    "downloads": "124",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2016-08-31",
+  "downloads": "124",
+  "uploads": "2"
+}

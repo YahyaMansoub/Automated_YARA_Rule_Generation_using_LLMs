@@ -1,0 +1,43 @@
+{
+  "sha256": "1491180aa8a0bce104d702c041ede86ca7747476f709bd296500ad0b742a3039",
+  "sha1": "d910a01f1fb29ccc8da439fbff41bbe6a55dc5a8",
+  "md5": "da21716f9a5d93986ab7ea0425b60e5e",
+  "sha3_384": "86853169a97a11440a4ab3e5369ab7759bea2c58bb2c32b29af0e7797ee342fd9a908e39408e3d066ceb88846e449b4d",
+  "file_name": "(SOA)_July-STATEMENT-OF-ACCOUNT#6526272726-JULY-pdf.exe",
+  "file_size": 1327616,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-04-30 07:28:45",
+  "last_seen": null,
+  "signature": null,
+  "tags": null,
+  "imphash": "afcdf79be1557326c854b6e20cb900a7",
+  "tlsh": "5555BE1363919035FFAE92739B65B20156BC7929012384FF12B81DB9BD701B22F2D66F",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "24576:rAHnh+eWsN3skA4RV1Hom2KXSmdaqjRyJyz3NWlyU8Ve+HxhZT5:Gh+ZkldoPKi2aq8MWlJaDx9",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Sanesecurity.Malware.27684.AidExe.UNOFFICIAL",
+      "Sanesecurity.Malware.27686.AidExe.UNOFFICIAL",
+      "SecuriteInfo.com.AIT.Trojan.Nymeria.1583.UNOFFICIAL"
+    ],
+    "downloads": "78",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "jarumlus",
+  "anonymous": 0,
+  "csv_family": "Lokibot",
+  "csv_type": "pws",
+  "csv_date": "2019-07-05",
+  "downloads": "78",
+  "uploads": "1"
+}

@@ -21,7 +21,9 @@ Automatically generate high-quality YARA rules using a hybrid approach:
 ```
 Automated_YARA_Rule_Generation_using_LLMs/
 │
-├── data/                   # All input and processed data (empty for now)
+├── data/                   # All input and processed data
+│   └── raw/                # Raw malware labels
+│       └── public_labels.csv
 │
 ├── docker/                 # Docker environment configuration
 │   ├── Dockerfile          # Container definition
@@ -34,7 +36,11 @@ Automated_YARA_Rule_Generation_using_LLMs/
 ├── scripts/                # Standalone execution scripts (empty for now)
 │
 ├── src/                    # Source code modules
-│   ├── analysis/           # Static & dynamic analysis (empty for now)
+│   ├── staticdatagen/      # Static data generation from MalwareBazaar API
+│   │   ├── .env            # API credentials
+│   │   ├── fetch_static_analysis.py
+│   │   ├── analyze_results.py
+│   │   └── results/        # Generated JSON files
 │   └── utils/              # Config, logging, helpers (empty for now)
 │
 ├── research/               # Documentation & research notes
@@ -63,6 +69,29 @@ yara --version              # ✓ YARA 4.5.2
 python -c "import pefile, yara, jsonlines; print('All packages OK')"  # ✓
 ```
 
+### Static Data Generation
+```bash
+# Inside Docker container
+python /app/src/staticdatagen/fetch_static_analysis.py
+
+# Analyze results
+python /app/src/staticdatagen/analyze_results.py
+```
+
+**Logical Schema:**
+```
+CSV (public_labels.csv) → MalwareBazaar API → JSON (results/)
+                            ↓
+                    [SHA256 hash query]
+                            ↓
+                    Static analysis data:
+                    - File metadata
+                    - PE headers
+                    - Imports/Exports
+                    - Strings
+                    - Signatures
+```
+
 ---
 
 ## Task Tracking
@@ -70,3 +99,5 @@ python -c "import pefile, yara, jsonlines; print('All packages OK')"  # ✓
 ### ✅ Completed
 - [x] Initial repository structure created
 - [x] Docker environment setup and tested
+- [x] Static data generation scripts integrated
+- [x] MalwareBazaar API fetcher working

@@ -1,0 +1,45 @@
+{
+  "sha256": "89c7c8a795578ef239fef68fe949c29f50f7f40833f6eb87eabf66cae290eab6",
+  "sha1": "0057350dc6cef9f8f7f94188d8120dc91974f7cf",
+  "md5": "40033eb1ba8ab746a2024afba585ccf6",
+  "sha3_384": "48a3a5b09bd972865fb92331f26acca3fb4bef6eb1768096541baff95a35664f9377c4b8cfde617ee97e8daed191db87",
+  "file_name": "pandabanker_2.5.3.vir",
+  "file_size": 326144,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:28:12",
+  "last_seen": null,
+  "signature": "PandaZeuS",
+  "tags": [
+    "pandabanker",
+    "PandaZeuS"
+  ],
+  "imphash": "900a481f8498ecbac4c6600deefd8001",
+  "tlsh": "AC64CF11B5E4D072F2A309B06961D7F35E783C222B78B56B67A6393A0E347E2C71474E",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:av/MN1XXn2KAyDEki44rHgq93kHVe+QQgTMIRROgrluEoKX:G0N1XXn2KAEETNIHVe+QfJRHrjJX",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "PUA.Win.Downloader.Aiis-6803892-0",
+      "SecuriteInfo.com.SCGeneric6.CCZK.7150.21750.UNOFFICIAL"
+    ],
+    "downloads": "1892",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2017-09-21",
+  "downloads": "1892",
+  "uploads": "1"
+}

@@ -1,0 +1,45 @@
+{
+  "sha256": "4537ddae449e5d460e3c18f33fdbe2d72321700200426dec253f1c9813470a57",
+  "sha1": "a2f79bd38e99e7cc2e03d6cf62ddbdb3707d6da6",
+  "md5": "5c8df4e2f2ea5b69f1c6b65f7b6f73c0",
+  "sha3_384": "780bad563945c9c8812d69fe0edb38c9517acafd387678804e7d52d7e706dbc64dead2f1a12bcba34b10d1af9f3dfa3a",
+  "file_name": "bot.exe",
+  "file_size": 141312,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2021-03-03 15:14:14",
+  "last_seen": null,
+  "signature": "VMZeuS",
+  "tags": [
+    "VMZeuS"
+  ],
+  "imphash": "1c2489367a741a394ef5f46c06397c1b",
+  "tlsh": "A9D3AF677480A0B2C5A73671AEA9B22563FFDD3427399C83E3980D6D25B1893731E347",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:/caqyte62V77snHLLxtkyaXOqdPNbnhW4IxZx5kCZuubFrhU1wKKrONmm:/caBt477snHR/Y7PNNW4IxZ7zbC0rONH",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Spyware.Zbot-1275",
+      "Win.Trojan.Zbot-45091",
+      "Win.Trojan.Zeus-6412294-0"
+    ],
+    "downloads": "100",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "JAMESWT_WT",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2013-10-26",
+  "downloads": "100",
+  "uploads": "1"
+}

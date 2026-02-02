@@ -1,0 +1,51 @@
+{
+  "sha256": "5c5f8a037de4e475142f1ac704e698a1c49709cffa222f9594e144fca68119d6",
+  "sha1": "2f1741e6345c127194923a5f4179c09a2fb5221d",
+  "md5": "b5368075ac162791fed6a369017bdc03",
+  "sha3_384": "6507318aef4bb8e4871541973c4879c4917d9d1df2f08bf1101af359474bd8a9c6c0338dab6109501406ef720a499759",
+  "file_name": "5c5f8a037de4e475142f1ac704e698a1c49709cffa222f9594e144fca68119d6",
+  "file_size": 262144,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2022-09-21 03:52:11",
+  "last_seen": null,
+  "signature": "Heodo",
+  "tags": [
+    "Emotet",
+    "exe",
+    "Heodo"
+  ],
+  "imphash": "e6a3872fec6324ddd3163698690ed6f1",
+  "tlsh": "T15544274980D225EEC9375BF74BF6AAFD4F6BE1300125C8BE7148178AD34E6602F65239",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:bVFY3QG1MAJPrL3PJykO/r9GydnRlFvqc29b+NVpZaMDrxt/iZMwt4H33jQvmI4B:xF7ewwyJFvqcsOVpZfDYHCGqORmIQ91",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": [
+    "29.6% (.DLL) Win32 Dynamic Link Library (generic) (6578/25/2)",
+    "22.7% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+    "20.3% (.EXE) Win32 Executable (generic) (4505/5/1)",
+    "9.1% (.EXE) OS/2 Executable (generic) (2029/13)",
+    "9.0% (.EXE) Generic Win/DOS Executable (2002/3)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Malware.Emotet-6873996-0"
+    ],
+    "downloads": "289",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "vxunderground",
+  "anonymous": 0,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2019-03-01",
+  "downloads": "289",
+  "uploads": "1"
+}

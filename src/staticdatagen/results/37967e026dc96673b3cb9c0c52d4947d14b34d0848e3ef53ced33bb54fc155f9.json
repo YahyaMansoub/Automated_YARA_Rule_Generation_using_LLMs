@@ -1,0 +1,47 @@
+{
+  "sha256": "37967e026dc96673b3cb9c0c52d4947d14b34d0848e3ef53ced33bb54fc155f9",
+  "sha1": "e8b516912ded83122f1e5dc855751294b6adf2d1",
+  "md5": "b8865111a031934fda5291bb8d7c2f15",
+  "sha3_384": "68ee0e21b4f7ee20f5fab7495f77d993a4ce46aa98449f14b69bfa2245ed865a429772dc77deff24381881cc50df1670",
+  "file_name": "zitmo_2.0.8.0.vir",
+  "file_size": 145408,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:51:11",
+  "last_seen": null,
+  "signature": "ZeuS",
+  "tags": [
+    "ZeuS",
+    "zitmo"
+  ],
+  "imphash": "9f981029ef200e2f494e95e6ff84297a",
+  "tlsh": "18E322503A94B514C0E5CCF6D6B68BAEF1A635B212156781CFDA817DF4C269CCCA28CB",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:Gg7tWl/KBL8NwS/2ZHikbhStlspbkHxivXrkdHqPrvy6+81z4BBSlv:GgYJSLaulbhStOWijTBOBwv",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "PUA.Win.Packer.Upx-4",
+      "PUA.Win.Packer.Upx-48",
+      "PUA.Win.Packer.Upx-6",
+      "Win.Trojan.Agent-231949"
+    ],
+    "downloads": "1481",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2013-08-26",
+  "downloads": "1481",
+  "uploads": "1"
+}

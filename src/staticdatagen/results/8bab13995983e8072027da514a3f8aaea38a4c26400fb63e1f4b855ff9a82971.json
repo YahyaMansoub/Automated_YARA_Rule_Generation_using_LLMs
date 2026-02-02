@@ -1,0 +1,43 @@
+{
+  "sha256": "8bab13995983e8072027da514a3f8aaea38a4c26400fb63e1f4b855ff9a82971",
+  "sha1": "22f9faf9d9514dc452610d31019c376eebfd3fb0",
+  "md5": "1d36badcc048ba21a142788f03c2e440",
+  "sha3_384": "3566f9d7b492174c01fb7c324b782b2c3fe3ea08d484f75fa4302ba12d1596c2c829d71fb330da441d8dfc71276f2127",
+  "file_name": "kins_2.0.9.13.vir",
+  "file_size": 255613,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:42:47",
+  "last_seen": null,
+  "signature": "KINS",
+  "tags": [
+    "kins"
+  ],
+  "imphash": "ffac1f3a06feea2bf0344d17fc7cf19b",
+  "tlsh": "6A44121BFE800761F21F05F41947A26E76B08F314BF202E77B8CAA51DB757D1AA31A94",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:WUmkgqqGGxovD7rjM+i4POu4ozQiLlBkFCdXkD:7mkvqGM2Il47eiLTED",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.SHeur4.BHAA.16251.30858.UNOFFICIAL"
+    ],
+    "downloads": "98",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2013-04-24",
+  "downloads": "98",
+  "uploads": "1"
+}

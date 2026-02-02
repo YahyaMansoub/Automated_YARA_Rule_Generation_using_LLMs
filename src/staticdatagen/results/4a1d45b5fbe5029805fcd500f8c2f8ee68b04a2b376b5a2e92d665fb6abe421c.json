@@ -1,0 +1,59 @@
+{
+  "sha256": "4a1d45b5fbe5029805fcd500f8c2f8ee68b04a2b376b5a2e92d665fb6abe421c",
+  "sha1": "43a4ea69b2cc2384fec29bf0e13bf74fcaaffd3b",
+  "md5": "4187f62d9490aff1daa030aa030fc2ad",
+  "sha3_384": "adcb698fee1411f4dc0e8ebf793fe4351e2da2377761280cc52145b586841c19fd061a089c31549996a81a5ec2eda3c0",
+  "file_name": "43a4ea69b2cc2384fec29bf0e13bf74fcaaffd3b",
+  "file_size": 233472,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2022-11-30 09:21:21",
+  "last_seen": null,
+  "signature": "Heodo",
+  "tags": [
+    "Emotet",
+    "exe",
+    "Heodo"
+  ],
+  "imphash": "51c581857d6c7506b0e5d532cd16948b",
+  "tlsh": "T19334AE0331B1D9B3D9638DB248862A7FDE3769100F684AE787D49D98DB225D3ED7E108",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:346dYZqpr2fHdKI9Ew8i0EgNtc1cukTPckgIt3TUCfC83Bmc:GZqpaPQI9F8ijgtcWukPRht3V3B",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": [
+    "47.3% (.EXE) Win32 Executable MS Visual C++ (generic) (31206/45/13)",
+    "15.9% (.EXE) Win64 Executable (generic) (10523/12/4)",
+    "9.9% (.DLL) Win32 Dynamic Link Library (generic) (6578/25/2)",
+    "7.6% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+    "6.8% (.EXE) Win32 Executable (generic) (4505/5/1)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Trojan.Emotet-7336411-0",
+      "Win.Trojan.Emotet-7339736-0"
+    ],
+    "downloads": "231",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "pdb_YARAify",
+      "author": "@wowabiy314",
+      "description": "PDB",
+      "reference": null
+    }
+  ],
+  "reporter": "EstisRemiel",
+  "anonymous": 0,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2019-10-14",
+  "downloads": "231",
+  "uploads": "1"
+}

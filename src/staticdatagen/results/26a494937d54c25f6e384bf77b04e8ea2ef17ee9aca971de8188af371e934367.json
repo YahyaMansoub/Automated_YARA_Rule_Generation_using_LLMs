@@ -1,0 +1,45 @@
+{
+  "sha256": "26a494937d54c25f6e384bf77b04e8ea2ef17ee9aca971de8188af371e934367",
+  "sha1": "269ce525873ac5e43e6a7002b122a386858aab5e",
+  "md5": "147b711df549b8d99401bd49162c55ca",
+  "sha3_384": "3549002cad7c6ef34ab81bc6925ebb9e437896db3a30e26cdd53a833925b51e9547c40a1cbeb8831bb435c1e894f4cf0",
+  "file_name": "147b711df549b8d99401bd49162c55ca",
+  "file_size": 65536,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-10-25 07:59:43",
+  "last_seen": null,
+  "signature": "Heodo",
+  "tags": [
+    "Emotet",
+    "Heodo"
+  ],
+  "imphash": "009889c73bd2e55113bf6dfa5f395e0d",
+  "tlsh": "14539E03934BC06EF74340BE751BBABF10693A393662A46DFA578889B9117E175D0F0B",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "1536:XO7dT8GsR3+PUfkPC4QkM8RLdFM5WEYj07oEVK0KX/kqzv9Z:eSGssP2kaORLdFREhoKEh9Z",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "Win.Dropper.Emotet-7191280-1",
+      "Win.Malware.Emotet-7570714-0"
+    ],
+    "downloads": "66",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "Seifreed",
+  "anonymous": 0,
+  "csv_family": "Emotet",
+  "csv_type": "banker",
+  "csv_date": "2019-09-19",
+  "downloads": "66",
+  "uploads": "1"
+}

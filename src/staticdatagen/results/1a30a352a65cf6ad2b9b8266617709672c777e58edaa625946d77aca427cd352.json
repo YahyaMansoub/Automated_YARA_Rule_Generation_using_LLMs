@@ -1,0 +1,44 @@
+{
+  "sha256": "1a30a352a65cf6ad2b9b8266617709672c777e58edaa625946d77aca427cd352",
+  "sha1": "48350a8e3ee59460e6c2ba9c1262badf7f6337cb",
+  "md5": "3f960c539c5696037846a1e6117fbde2",
+  "sha3_384": "6665ec72e3db84744400d6d8455b9b06047d60efc67ebc9eb8fb924160e584c0a28a9f76d5b47c5437ddfe364ac73806",
+  "file_name": "murofet_0.0.0.8.vir",
+  "file_size": 168960,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:50:11",
+  "last_seen": null,
+  "signature": "ZeuS",
+  "tags": [
+    "murofet",
+    "ZeuS"
+  ],
+  "imphash": "6964f717e1caecfb68792e30175c69ff",
+  "tlsh": "92F312E6DF6308B0C12D127E32E7734747A9A69A5DE0DDCF03C05A9CAA24966703C767",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:5TTRrR+ukVyp+Yl/OleGLWaEKjwRGIVeKKaqi0lvzL7QWDy0viqD9I3eRph3:5vMy80/OwkWaE4wRGIJMRFfUcbviqqO",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.BackDoor.Hupigon5.BVAH.9399.27701.UNOFFICIAL"
+    ],
+    "downloads": "1453",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2013-08-21",
+  "downloads": "1453",
+  "uploads": "1"
+}

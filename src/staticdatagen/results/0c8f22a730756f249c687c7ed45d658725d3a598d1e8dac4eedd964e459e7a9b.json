@@ -1,0 +1,76 @@
+{
+  "sha256": "0c8f22a730756f249c687c7ed45d658725d3a598d1e8dac4eedd964e459e7a9b",
+  "sha1": "8d24280172cb92974c6129a8079a70eba1523908",
+  "md5": "1f5a17804b499495993e4c80c84802c3",
+  "sha3_384": "9cca02264f42eed2e40cc72ab9e6f2410f2d4f21c16719891bbde1091b7d98bf42de0029826af93f2549b532238d540c",
+  "file_name": "0c8f22a730756f249c687c7ed45d658725d3a598d1e8dac4eedd964e459e7a9b.exe",
+  "file_size": 501248,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2024-08-21 10:02:49",
+  "last_seen": null,
+  "signature": "Loki",
+  "tags": [
+    "exe",
+    "Loki",
+    "Malware"
+  ],
+  "imphash": "5a498eee87e4d89512a84502f500181f",
+  "tlsh": "T178B4F16ACDA90DE3CDE036FA495B1154DAA24D109C3D1FA763833CEAFA73582FA47144",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "6144:6bm6KiOatP8nAneHuKm5Sc3cqQ7yWOjhWOkaIWmPJHzFh6qllyXZCEFfa4UfnRWR:6IiCvuxTqmW8hT2lzaAl4rOfn9m",
+  "dhash_icon": "a79078d8d0589046",
+  "magika": null,
+  "trid": [
+    "35.7% (.EXE) Win32 Executable (generic) (4504/4/1)",
+    "16.4% (.EXE) Win16/32 Executable Delphi generic (2072/23)",
+    "16.0% (.EXE) OS/2 Executable (generic) (2029/13)",
+    "15.8% (.EXE) Generic Win/DOS Executable (2002/3)",
+    "15.8% (.EXE) DOS Executable Generic (2000/1)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "PUA.Win.Packer.Asprotect-3"
+    ],
+    "downloads": "475",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "ASPackv212AlexeySolodovnikov",
+      "author": "malware-lu",
+      "description": null,
+      "reference": null
+    },
+    {
+      "rule_name": "ASProtectV2XDLLAlexeySolodovnikov",
+      "author": "malware-lu",
+      "description": null,
+      "reference": null
+    },
+    {
+      "rule_name": "pe_detect_tls_callbacks",
+      "author": null,
+      "description": null,
+      "reference": null
+    },
+    {
+      "rule_name": "pe_detect_tls_callbacks",
+      "author": null,
+      "description": null,
+      "reference": null
+    }
+  ],
+  "reporter": "lu_risa46045",
+  "anonymous": 0,
+  "csv_family": "Lokibot",
+  "csv_type": "pws",
+  "csv_date": "2018-12-12",
+  "downloads": "475",
+  "uploads": "1"
+}

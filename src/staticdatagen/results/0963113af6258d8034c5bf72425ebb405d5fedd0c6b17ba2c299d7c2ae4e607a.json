@@ -1,0 +1,43 @@
+{
+  "sha256": "0963113af6258d8034c5bf72425ebb405d5fedd0c6b17ba2c299d7c2ae4e607a",
+  "sha1": "680a95373678c3317c7e1f4dae7e1ddf5c35efdf",
+  "md5": "76e4dcb6bbb28469f5b41f97a9968ee3",
+  "sha3_384": "042c41bd42e73eec8b4a15e692e86cc512b03dd9c3470cfcce493e72f8c842dd32cf3c36b66ec228a6cf453504ad1f72",
+  "file_name": "zeus 1_1.3.3.4.vir",
+  "file_size": 145408,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-07-19 19:40:31",
+  "last_seen": null,
+  "signature": "ZeuS",
+  "tags": [
+    "zeus 1"
+  ],
+  "imphash": "2e97c686a88a6027cb374bdf9c8c7c07",
+  "tlsh": "CFE301D232E1440AFF8217B23AD7DA3F5A37606915796C653ACD043E2F8598EC52E3D8",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "3072:vqSuwOEYbjtWXKRt5pCt6CDtGvE45JOdyjNma0OQ1z:vXZpetWaCtVtGMOOkjNma",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.Win32.DHFF810157_Mw.21116.28723.22043.UNOFFICIAL"
+    ],
+    "downloads": "110",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "tildedennis",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2015-03-19",
+  "downloads": "110",
+  "uploads": "1"
+}

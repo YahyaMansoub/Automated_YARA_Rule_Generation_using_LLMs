@@ -1,0 +1,46 @@
+{
+  "sha256": "14e89e49830dcf8fe43f565e6e25ef36716cb5240cd45ed1c5b07bef3f16abd2",
+  "sha1": "64d8904a67be781214dde138fe882309a44619c0",
+  "md5": "fa02f2bdb89c20f0f162998984320c01",
+  "sha3_384": "887fca68492558a354ad610071ce641ff8b1e643367359e82b2f51e7657defb95e7da46f0d756d24389f277b9fe20dc1",
+  "file_name": "SecuriteInfo.com.PSW.Generic13.QXU.16994.22471",
+  "file_size": 637218,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2020-06-19 14:43:27",
+  "last_seen": null,
+  "signature": "HawkEye",
+  "tags": [
+    "HawkEye"
+  ],
+  "imphash": "0e467ada2a0ae0b43d9cae7869240573",
+  "tlsh": "1ED4CE2266709072E6DD04309C5DBBA92B567D390E2F3147E6F32F29F530671BA2DA07",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "12288:WeDwOTE6SWJuFZYv8tYxi0SG+bBxKP8fzdrCAg2JGfwIsY8mxOXx:p9TE6zEFe8uxA1b6P8bIAg2JGSmxOB",
+  "dhash_icon": null,
+  "magika": null,
+  "trid": null,
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "MiscreantPunch.SingleXOR.EXE.84.UNOFFICIAL",
+      "PUA.Win.Downloader.Aiis-6803892-0",
+      "PUA.Win.Downloader.Firseria-6804617-0",
+      "SecuriteInfo.com.PSW.Generic13.QXU.16994.22471.UNOFFICIAL"
+    ],
+    "downloads": "84",
+    "uploads": "1",
+    "mail": null
+  },
+  "yara_rules": null,
+  "reporter": "SecuriteInfoCom",
+  "anonymous": 0,
+  "csv_family": "Ursnif",
+  "csv_type": "banker",
+  "csv_date": "2016-11-15",
+  "downloads": "84",
+  "uploads": "1"
+}

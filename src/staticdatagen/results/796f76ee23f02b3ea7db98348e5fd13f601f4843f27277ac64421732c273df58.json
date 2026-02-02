@@ -1,0 +1,94 @@
+{
+  "sha256": "796f76ee23f02b3ea7db98348e5fd13f601f4843f27277ac64421732c273df58",
+  "sha1": "d07d0ca99697ebe5893cfb37ccc3c111bb7e7517",
+  "md5": "f60f1cef4b37ff6d39bd7fc8546da1c1",
+  "sha3_384": "917ffd133274e9c2f42e91de24b923e69d237f33940c60e09a6784f788d4dd2a2d8b5df066aef5e6fd56c0120c729c39",
+  "file_name": "796f76ee23f02b3ea7db98348e5fd13f601f4843f27277ac64421732c273df58",
+  "file_size": 453120,
+  "file_type": "exe",
+  "file_type_mime": "application/x-dosexec",
+  "file_format": null,
+  "file_arch": null,
+  "first_seen": "2024-08-28 13:55:13",
+  "last_seen": "2024-08-28 14:19:26",
+  "signature": "PandaZeuS",
+  "tags": [
+    "AdvancedPersistentThreat",
+    "exe",
+    "PandaZeuS"
+  ],
+  "imphash": "dea1060528cb7c9d6273fa68c5d84b05",
+  "tlsh": "T1CAA49E10E7A1D124F0BB07B146B2869469387D309BA5C4EB63D9B75E8634EF5EC3270B",
+  "telfhash": null,
+  "gimphash": null,
+  "ssdeep": "12288:9432teOjrnveZDAD/mJsX935SSi/HMj0n4cHRo:632te6bAD2Isjkdo",
+  "dhash_icon": "695517694d554d33",
+  "magika": "pebin",
+  "trid": [
+    "68.8% (.CPL) Windows Control Panel Item (generic) (57583/11/19)",
+    "12.5% (.EXE) Win64 Executable (generic) (10523/12/4)",
+    "6.0% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+    "5.3% (.EXE) Win32 Executable (generic) (4504/4/1)",
+    "2.4% (.EXE) OS/2 Executable (generic) (2029/13)"
+  ],
+  "code_sign": null,
+  "intelligence": {
+    "clamav": [
+      "SecuriteInfo.com.FileRepMalware.3285.15515.UNOFFICIAL"
+    ],
+    "downloads": "367",
+    "uploads": "2",
+    "mail": null
+  },
+  "yara_rules": [
+    {
+      "rule_name": "Check_OutputDebugStringA_iat",
+      "author": null,
+      "description": null,
+      "reference": null
+    },
+    {
+      "rule_name": "Check_OutputDebugStringA_iat",
+      "author": null,
+      "description": null,
+      "reference": null
+    },
+    {
+      "rule_name": "DebuggerCheck__API",
+      "author": null,
+      "description": null,
+      "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara"
+    },
+    {
+      "rule_name": "DebuggerCheck__API",
+      "author": null,
+      "description": null,
+      "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara"
+    },
+    {
+      "rule_name": "pe_detect_tls_callbacks",
+      "author": null,
+      "description": null,
+      "reference": null
+    },
+    {
+      "rule_name": "pe_detect_tls_callbacks",
+      "author": null,
+      "description": null,
+      "reference": null
+    },
+    {
+      "rule_name": "shellcode",
+      "author": "nex",
+      "description": "Matched shellcode byte patterns",
+      "reference": null
+    }
+  ],
+  "reporter": "JAMESWT_WT",
+  "anonymous": 0,
+  "csv_family": "Zeus",
+  "csv_type": "banker",
+  "csv_date": "2018-02-21",
+  "downloads": "367",
+  "uploads": "2"
+}
