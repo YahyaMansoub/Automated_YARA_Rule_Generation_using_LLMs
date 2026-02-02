@@ -9,5 +9,8 @@ yara-python==4.5.0            # Python bindings for YARA
 # Data Processing
 jsonlines==4.0.0              # JSONL file handling for profiles
 
+# API & HTTP
+requests==2.31.0              # HTTP library for API calls
+
 # Utilities
 python-dotenv==1.0.1          # Environment variable management

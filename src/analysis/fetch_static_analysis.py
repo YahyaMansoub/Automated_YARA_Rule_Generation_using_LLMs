@@ -29,8 +29,8 @@ SAVE_INTERVAL = 100  # Save summary every N samples
 
 # File paths
 SCRIPT_DIR = Path(__file__).parent
-PROJECT_ROOT = SCRIPT_DIR.parent
-CSV_FILE = PROJECT_ROOT / "public_labels.csv"
+PROJECT_ROOT = SCRIPT_DIR.parent.parent
+CSV_FILE = PROJECT_ROOT / "data" / "raw" / "public_labels.csv"
 OUTPUT_DIR = SCRIPT_DIR / "results"
 
 # Create output directory if it doesn't exist
