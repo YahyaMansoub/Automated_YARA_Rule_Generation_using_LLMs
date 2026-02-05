@@ -1,3 +1,18 @@
-https://www.inderscienceonline.com/doi/pdf/10.1504/IJAHUC.2025.149465
 
-https://ieeexplore.ieee.org/abstract/document/11068806
+dynamic :
+
+1 -  https://www.inderscienceonline.com/doi/pdf/10.1504/IJAHUC.2025.149465
+
+2 - https://ieeexplore.ieee.org/abstract/document/11068806
+
+3 - https://assets-eu.researchsquare.com/files/rs-6226366/v1_covered_a97cdef5-dd04-4a27-9fdc-bd4058aebedc.pdf?c=1743423732
+
+
+
+static : 
+
+1 -  https://arxiv.org/pdf/2504.17198v1  "This one shows a competitive edge and also has very good results (RuleLLM)"
+
+2 -  https://arxiv.org/pdf/1804.04637   "Interested more in the dataset"
+
+3 -  https://arxiv.org/pdf/2009.03779   "Interesting way of clustering"
