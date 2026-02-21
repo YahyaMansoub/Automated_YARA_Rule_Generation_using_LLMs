@@ -2,7 +2,7 @@
 
 # Understanding the big picture
 
-### Should we feed `profile.json` directly?
+## Should we feed `profile.json` directly?
 > No — not raw and not always. We will a *processed, compact* representation of `profile.json` to the LLM (top-ranked features only). Raw full profiles can be large and contain noisy fields; instead select and format the most discriminative fields into a concise prompt or a small JSON payload.
 
 ## Do I need to fine tune the externally imported LLm to fit this task ?
