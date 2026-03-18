@@ -7,6 +7,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from . import malwarebazaar, schema
+
 try:
     import lief
 except ImportError:
@@ -264,3 +266,41 @@ def analyze_local_sample(path: str | Path) -> dict[str, Any]:
         result["capa"] = {"error": "capa execution failed"}
 
     return result
+
+
+def analyze_sample(
+    path: str | Path, malwarebazaar_first: bool = True
+) -> dict[str, Any]:
+    """
+    Analyze a malware sample: query MalwareBazaar then local static analysis.
+
+    Args:
+        path: Path to the sample file.
+        malwarebazaar_first: Query MalwareBazaar before local analysis.
+
+    Returns:
+        Merged result dictionary from both sources.
+    """
+    path = Path(path)
+
+    if not path.exists():
+        return {"error": "file not found"}
+
+    try:
+        with open(path, "rb") as f:
+            sha256 = hashlib.sha256(f.read()).hexdigest()
+    except Exception:
+        return {"error": "cannot read file"}
+
+    mb_result = None
+    if malwarebazaar_first:
+        mb_result = malwarebazaar.lookup_hash(sha256)
+
+    local_result = analyze_local_sample(path)
+
+    if "error" in local_result:
+        return local_result
+
+    merged = schema.merge_sources(local_result, mb_result)
+
+    return merged
