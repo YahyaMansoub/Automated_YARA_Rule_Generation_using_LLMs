@@ -4,9 +4,9 @@ This guide explains the purpose of each notebook and when to use them.
 
 ---
 
-## 📊 Main Pipeline
+## Main Pipeline
 
-### `full_pipeline.ipynb` ⭐
+### `full_pipeline.ipynb` 
 **Purpose**: Complete end-to-end pipeline for YARA rule generation from malware behavioral data
 
 **What it does**:
@@ -23,7 +23,7 @@ This guide explains the purpose of each notebook and when to use them.
 - Training models for family classification
 - Production-ready rule generation
 
-**Documentation**: ✅ Fully documented with 22 markdown cells explaining each step
+**Documentation**: Fully documented with 22 markdown cells explaining each step
 
 **Outputs**:
 - Trained ML models (.joblib files)
