@@ -1,0 +1,50 @@
+2026-03-19 23:42:01,664 - INFO - ================================================================================
+2026-03-19 23:42:01,664 - INFO - SAMPLE ACQUISITION SCRIPT
+2026-03-19 23:42:01,665 - INFO - ================================================================================
+2026-03-19 23:42:14,214 - INFO - Querying MalwareBazaar for recent samples...
+2026-03-19 23:42:14,630 - ERROR - MalwareBazaar acquisition failed: 401 Client Error: Unauthorized for url: https://mb-api.abuse.ch/api/v1/
+2026-03-19 23:42:14,633 - INFO - Attempting to copy system binaries...
+2026-03-19 23:42:14,644 - INFO - Copied system binary: notepad.exe
+2026-03-19 23:42:14,646 - INFO - Copied system binary: calc.exe
+2026-03-19 23:42:14,649 - INFO - Copied system binary: cmd.exe
+2026-03-19 23:42:14,650 - INFO - Copied system binary: svchost.exe
+2026-03-19 23:42:14,652 - INFO - Copied system binary: lsass.exe
+2026-03-19 23:42:14,655 - INFO - Copied system binary: services.exe
+2026-03-19 23:42:14,659 - INFO - Copied system binary: winlogon.exe
+2026-03-19 23:42:14,662 - INFO - Copied system binary: userinit.exe
+2026-03-19 23:42:14,663 - INFO - Creating 7 mock goodware PE files...
+2026-03-19 23:42:14,664 - INFO - Created mock PE: goodware_sample_000.exe
+2026-03-19 23:42:14,665 - INFO - Created mock PE: goodware_sample_001.exe
+2026-03-19 23:42:14,666 - INFO - Created mock PE: goodware_sample_002.exe
+2026-03-19 23:42:14,666 - INFO - Created mock PE: goodware_sample_003.exe
+2026-03-19 23:42:14,667 - INFO - Created mock PE: goodware_sample_004.exe
+2026-03-19 23:42:14,668 - INFO - Created mock PE: goodware_sample_005.exe
+2026-03-19 23:42:14,669 - INFO - Created mock PE: goodware_sample_006.exe
+2026-03-19 23:42:14,672 - INFO - Sample acquisition complete
+2026-03-19 23:43:55,554 - INFO - ================================================================================
+2026-03-19 23:43:55,554 - INFO - SAMPLE ACQUISITION SCRIPT
+2026-03-19 23:43:55,554 - INFO - ================================================================================
+2026-03-19 23:43:57,435 - INFO - Querying MalwareBazaar for recent samples...
+2026-03-19 23:43:57,756 - ERROR - MalwareBazaar acquisition failed: 401 Client Error: Unauthorized for url: https://mb-api.abuse.ch/api/v1/
+2026-03-19 23:43:57,756 - INFO - Attempting to copy system binaries...
+2026-03-19 23:43:57,759 - INFO - Creating 7 mock goodware PE files...
+2026-03-19 23:43:57,760 - INFO - Created mock PE: goodware_sample_000.exe
+2026-03-19 23:43:57,760 - INFO - Created mock PE: goodware_sample_001.exe
+2026-03-19 23:43:57,761 - INFO - Created mock PE: goodware_sample_002.exe
+2026-03-19 23:43:57,761 - INFO - Created mock PE: goodware_sample_003.exe
+2026-03-19 23:43:57,762 - INFO - Created mock PE: goodware_sample_004.exe
+2026-03-19 23:43:57,762 - INFO - Created mock PE: goodware_sample_005.exe
+2026-03-19 23:43:57,763 - INFO - Created mock PE: goodware_sample_006.exe
+2026-03-19 23:43:57,765 - INFO - Sample acquisition complete
+2026-03-19 23:46:30,779 - INFO - ================================================================================
+2026-03-19 23:46:30,780 - INFO - SAMPLE ACQUISITION SCRIPT
+2026-03-19 23:46:30,780 - INFO - ================================================================================
+2026-03-19 23:46:44,613 - INFO - Querying MalwareBazaar for recent samples...
+2026-03-19 23:46:44,978 - ERROR - MalwareBazaar API HTTP error: 401 Client Error: Unauthorized for url: https://mb-api.abuse.ch/api/v1/
+2026-03-19 23:46:44,988 - INFO - Sample acquisition complete
+2026-03-19 23:48:45,898 - INFO - ================================================================================
+2026-03-19 23:48:45,899 - INFO - SAMPLE ACQUISITION SCRIPT
+2026-03-19 23:48:45,899 - INFO - ================================================================================
+2026-03-19 23:49:04,167 - INFO - Querying MalwareBazaar for recent samples...
+2026-03-19 23:49:04,596 - ERROR - MalwareBazaar API HTTP error: 401 Client Error: Unauthorized for url: https://mb-api.abuse.ch/api/v1/
+2026-03-19 23:49:04,607 - INFO - Sample acquisition complete
