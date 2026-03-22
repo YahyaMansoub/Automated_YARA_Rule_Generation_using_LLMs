@@ -15,6 +15,20 @@ services:
       - ./data:/app/data
       - ./outputs:/app/outputs
       - ./research:/app/research
+      
+      # ========================================================================
+      # DYNAMIC PIPELINE - Optional Volume Mounts
+      # ========================================================================
+      # Uncomment and modify the paths below for your dynamic analysis pipeline
+      # These should point to your CAPE dataset and trained models locations
+      
+      # Example for Windows (modify E:\datasets_ZIP\ to your actual path):
+      # - E:\datasets_ZIP\miniCAPEv2:/app/data/cape_dataset
+      # - E:\out_family_pipeline:/app/data/trained_models
+      
+      # Example for Linux/Mac (modify /mnt/data/ to your actual path):
+      # - /mnt/data/cape_dataset:/app/data/cape_dataset
+      # - /mnt/data/trained_models:/app/data/trained_models
     
     # Environment variables
     environment:
@@ -22,6 +36,9 @@ services:
       - JUPYTER_ENABLE_LAB=yes
       # Pass through GROQ_API_KEY if set on host
       - GROQ_API_KEY=${GROQ_API_KEY:-}
+      # Dynamic pipeline configuration (optional)
+      - CAPE_DATASET_PATH=/app/data/cape_dataset
+      - TRAINED_MODELS_PATH=/app/data/trained_models
     
     # Port mapping for Jupyter (8888) and API (5000)
     ports:

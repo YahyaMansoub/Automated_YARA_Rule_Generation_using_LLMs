@@ -7,15 +7,21 @@ help:
 	@echo ""
 	@echo "Usage: make [command]"
 	@echo ""
-	@echo "Commands:"
+	@echo "STATIC PIPELINE:"
 	@echo "  make build        - Build Docker image"
-	@echo "  make up           - Start Jupyter server"
+	@echo "  make up           - Start Jupyter server (static pipeline)"
+	@echo "  make script       - Run static pipeline directly"
+	@echo ""
+	@echo "DYNAMIC PIPELINE:"
+	@echo "  make dynamic      - Start Jupyter for dynamic pipeline notebooks"
+	@echo ""
+	@echo "MANAGEMENT:"
 	@echo "  make down         - Stop & remove container"
 	@echo "  make logs         - View container logs"
 	@echo "  make shell        - Interactive bash shell"
-	@echo "  make script       - Run pipeline directly"
 	@echo "  make clean        - Remove images, containers, volumes"
 	@echo "  make rebuild      - Clean build from scratch"
+	@echo "  make help         - Show all commands"
 	@echo ""
 
 build:
@@ -40,8 +46,15 @@ shell:
 	docker-compose run --rm yara-generator bash
 
 script:
-	@echo "Running pipeline directly..."
+	@echo "Running static pipeline directly..."
 	docker-compose run --rm yara-generator script
+
+dynamic:
+	@echo "Starting Jupyter for dynamic analysis pipeline notebooks..."
+	@echo "Access at: http://localhost:8888"
+	@echo "Navigate to: src/dynamicdatagen/feature\ extraction/notebooks/project/"
+	@echo ""
+	docker-compose run --rm yara-generator dynamic-notebook
 
 clean:
 	@echo "Cleaning up Docker resources..."

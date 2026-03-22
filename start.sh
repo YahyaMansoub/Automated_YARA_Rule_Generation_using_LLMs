@@ -94,6 +94,32 @@ case "$MODE" in
         echo "  Check /app/outputs/ for generated rules and metrics"
         ;;
     
+    dynamic-notebook)
+        echo ""
+        echo "╔════════════════════════════════════════════════════════════════════════════╗"
+        echo "║              Starting Jupyter for Dynamic Analysis Pipeline                ║"
+        echo "╚════════════════════════════════════════════════════════════════════════════╝"
+        echo ""
+        echo "📓 Access Jupyter at: http://localhost:8888"
+        echo "   Navigate to: src/dynamicdatagen/feature\ extraction/notebooks/project/"
+        echo ""
+        echo "📋 Pipeline Notebooks:"
+        echo "   1. 01_reuse_existing_family_pipeline.ipynb   - Load & verify models"
+        echo "   2. 02_dynamic_to_yara_generation.ipynb       - Generate YARA rules"
+        echo "   3. 03_rule_validation_and_evaluation.ipynb   - Validate & evaluate"
+        echo ""
+        
+        jupyter notebook \
+            --ip=0.0.0.0 \
+            --port=8888 \
+            --allow-root \
+            --no-browser \
+            --NotebookApp.token='' \
+            --NotebookApp.password='' \
+            --notebook-dir=/app \
+            --log-level=INFO
+        ;;
+    
     bash|shell|interactive)
         echo ""
         echo "╔════════════════════════════════════════════════════════════════════════════╗"
@@ -101,12 +127,14 @@ case "$MODE" in
         echo "╚════════════════════════════════════════════════════════════════════════════╝"
         echo ""
         echo "📁 Project structure:"
-        echo "   /app/src/staticdatagen/      - Main pipeline & dataset loading"
-        echo "   /app/outputs/                - Generated rules & results"
-        echo "   /app/src/staticdatagen/ember/ - EMBER dataset (if available)"
+        echo "   /app/src/staticdatagen/       - Static analysis pipeline & dataset"
+        echo "   /app/src/dynamicdatagen/      - Dynamic analysis pipeline"
+        echo "   /app/outputs/                 - Generated rules & results"
         echo ""
-        echo "📓 To run Jupyter:  jupyter notebook --ip=0.0.0.0 --allow-root"
-        echo "🐍 To run pipeline: python src/staticdatagen/yara_rule_generation_pipeline.py"
+        echo "📓 Static pipeline (Jupyter):  jupyter notebook --ip=0.0.0.0 --allow-root"
+        echo "🐍 Static pipeline (Script):   python src/staticdatagen/yara_rule_generation_pipeline.py"
+        echo "📓 Dynamic pipeline (Jupyter): jupyter notebook --ip=0.0.0.0 --allow-root"
+        echo "   Then open: src/dynamicdatagen/feature\ extraction/notebooks/project/"
         echo ""
         
         /bin/bash
@@ -117,16 +145,19 @@ case "$MODE" in
         echo "Usage: ./start.sh [MODE]"
         echo ""
         echo "Available modes:"
-        echo "  jupyter       - Start Jupyter Notebook server (default)"
-        echo "  lab           - Start Jupyter Lab"
-        echo "  script        - Run pipeline directly (non-interactive)"
-        echo "  bash          - Interactive bash shell"
-        echo "  interactive   - Alias for bash"
+        echo "  jupyter            - Start Jupyter Notebook server (default)"
+        echo "  lab                - Start Jupyter Lab"
+        echo "  script             - Run static pipeline directly"
+        echo "  dynamic-notebook   - Start Jupyter for dynamic pipeline notebooks"
+        echo "  bash               - Interactive bash shell"
+        echo "  interactive        - Alias for bash"
+        echo "  shell              - Alias for bash"
         echo ""
-        echo "Example:"
-        echo "  docker-compose up              # Starts with Jupyter (default)"
-        echo "  docker-compose run --rm yara-generator script    # Direct execution"
-        echo "  docker-compose run --rm yara-generator bash      # Interactive shell"
+        echo "Examples:"
+        echo "  docker-compose up                                  # Jupyter (default)"
+        echo "  docker-compose run --rm yara-generator dynamic-notebook"
+        echo "  docker-compose run --rm yara-generator script"
+        echo "  docker-compose run --rm yara-generator bash"
         echo ""
         exit 1
         ;;
