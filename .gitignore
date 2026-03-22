@@ -1,3 +1,10 @@
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Generated results and logs
+src/staticdatagen/results/
+
 # Python
 *.pyc
 __pycache__/
@@ -13,5 +20,5 @@ data/
 # VSCode
 .vscode/
 
-
+# Large datasets
 src/staticdatagen/ember/
