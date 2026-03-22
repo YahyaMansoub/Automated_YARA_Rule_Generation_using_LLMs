@@ -56,9 +56,14 @@ This project implements **LLM-based YARA rule generation** using both **static**
 These features provide a rich, behavioral fingerprint of the malware.
 
 **How to Use:**
-1.  **Navigate** to `src/dynamicdatagen/` in the Jupyter environment.
-2.  **Open** `feature_extraction/notebooks/02_dynamic_to_yara_generation.ipynb`.
-3.  **Run the cells** sequentially to execute the pipeline.
+The dynamic pipeline is a two-stage process: first, you train the ML models, and then you use them to generate YARA rules.
+
+1.  **Train the Models:**
+    *   Navigate to `src/dynamicdatagen/feature_extraction/notebooks/training/`.
+    *   Open `training_pipeline.ipynb` and run the cells to train the classifiers.
+2.  **Generate YARA Rules:**
+    *   Navigate to `src/dynamicdatagen/feature_extraction/notebooks/project/`.
+    *   Open `02_dynamic_to_yara_generation.ipynb` and run the cells to generate rules using the trained models.
 
 **Documentation:** See [src/dynamicdatagen/README.md](src/dynamicdatagen/README.md) for a detailed pipeline walkthrough.
 

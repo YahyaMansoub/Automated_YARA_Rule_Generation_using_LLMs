@@ -26,12 +26,26 @@ The pipeline is structured into several key components:
   - `generated_rules/`: Where the final YARA rules (`.yar`) and their JSON metadata are saved.
   - `evaluation/`: Stores results from rule evaluation.
 
+- **`training/`**: Contains notebooks for training the machine learning models used in the pipeline.
+  - `training_pipeline.ipynb`: The primary notebook for training the classifiers on behavioral features.
+  - `inference_pipeline.ipynb`: A notebook for running inference with the trained models.
+
 ## How to Use
 
-The primary way to run the dynamic analysis pipeline is through the Jupyter notebooks located in `src/dynamicdatagen/feature_extraction/notebooks/`.
+### Training the Models
+
+Before generating rules, you can train the machine learning models using the provided notebooks.
+
+1.  **Navigate** to `src/dynamicdatagen/feature_extraction/notebooks/training/`.
+2.  **Open** `training_pipeline.ipynb`.
+3.  **Run the cells** to train the ML models on the CAPE dataset features. The trained models will be saved and used in the rule generation step.
+
+### Generating YARA Rules
+
+The primary way to run the dynamic analysis pipeline is through the Jupyter notebooks located in `src/dynamicdatagen/feature_extraction/notebooks/project/`.
 
 1.  **Start the Jupyter Environment**: Follow the setup guide in the main project `README.md` to build the Docker container and start the Jupyter server.
-2.  **Navigate to the Notebooks**: Once in the Jupyter interface, go to `src/dynamicdatagen/feature_extraction/notebooks/`.
+2.  **Navigate to the Notebooks**: Once in the Jupyter interface, go to `src/dynamicdatagen/feature_extraction/notebooks/project/`.
 3.  **Run the Pipeline**:
     - Open `02_dynamic_to_yara_generation.ipynb`.
     - Follow the steps and run the cells sequentially to see the process of feature extraction, model inference, and YARA rule generation.
