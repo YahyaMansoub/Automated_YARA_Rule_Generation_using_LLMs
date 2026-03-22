@@ -163,9 +163,9 @@ Host Machine              →  Docker Container
 ```
 
 This means:
-- ✅ Edit files on your host, changes appear in container instantly
-- ✅ Generated output files appear in `./outputs/` automatically
-- ✅ No syncing delays
+- [DONE] Edit files on your host, changes appear in container instantly
+- [DONE] Generated output files appear in `./outputs/` automatically
+- [DONE] No syncing delays
 
 ---
 
@@ -258,11 +258,11 @@ See `docker-compose.yml` for:
 
 ## Next Steps
 
-1. ✅ Install Docker & Docker Compose
-2. ✅ Create `.env` with GROQ_API_KEY
-3. ✅ Run: `docker-compose build`
-4. ✅ Run: `docker-compose up`
-5. ✅ Open: http://localhost:8888
-6. ✅ Start your notebook!
+1. [DONE] Install Docker & Docker Compose
+2. [DONE] Create `.env` with GROQ_API_KEY
+3. [DONE] Run: `docker-compose build`
+4. [DONE] Run: `docker-compose up`
+5. [DONE] Open: http://localhost:8888
+6. [DONE] Start your notebook!
 
-Good luck! 🚀
+Good luck!

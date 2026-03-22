@@ -1,295 +1,299 @@
-# Static Data Generation & YARA Rule Pipeline
+# Static Data Analysis Pipeline: LLM-Based YARA Rule Generation
 
-This folder contains the complete pipeline for generating YARA malware detection rules using LLM and static PE analysis.
+**Approach:** Extract static PE features (API imports) → Generate YARA rules with LLM → Evaluate with voting-based classification
 
----
-
-## 📁 Folder Structure
-
-### **Root Files**
-
-#### `.env`
-- **Purpose**: Environment configuration file
-- **Contains**: API keys, credentials, and configuration settings
-- **Usage**: Used by `acquire_samples.py` and other scripts to load credentials securely
-- **Note**: Keep private - do NOT commit to git
-
-#### `acquire_samples.py`
-- **Purpose**: Standalone script to populate sample folders with malware and goodware binaries
-- **Functionality**:
-  - Downloads malware samples from MalwareBazaar API
-  - Copies goodware samples from Windows System32
-  - Creates mock PE files for testing
-- **Usage**: `python acquire_samples.py`
-- **Output**: Populates `malware_samples/` and `goodware_samples/` folders
-- **Status**: Works for goodware; malware API requires authentication
-
-#### `analyzer_walkthrough.ipynb`
-- **Purpose**: Tutorial notebook showing static PE analysis techniques
-- **Contains**: Step-by-step examples of extracting APIs from PE files
-- **Usage**: Reference guide for understanding PE parsing
-- **Related to**: `code/static_analysis/analyzer.py`
-
-#### `yara_rule_generation_pipeline.ipynb`
-- **Purpose**: Main Jupyter notebook - End-to-end YARA rule generation pipeline
-- **Sections** (10 total):
-  1. Setup & Dependencies - Initialize environment
-  2. Dataset Loading - Load PE files from sample folders
-  3. API Extraction - Extract imported APIs from binaries
-  4. Dataset Construction - Build labeled dataset (malware=1, goodware=0)
-  5. Train/Test Split - 75/25 stratified split (APIARY paper compliant)
-  6. **LLM YARA Rule Generation** - Generate rules from API lists using **meta-llama/Llama-2-7b-chat-hf** via HuggingFace Inference API
-  7. YARA Rule Validation - Test rules on samples
-  8. Evaluation Metrics - Accuracy, Precision, Recall, F1-Score
-  9. Results Summary - Final results and comparison
-  10. Justifications & Limitations - Future work and caveats
-- **LLM Implementation**:
-  - **Model**: `meta-llama/Llama-2-7b-chat-hf` (public, no license approval needed)
-  - **API**: HuggingFace Inference API with automatic fallback to mock generator
-  - **Authentication**: Uses HF_TOKEN from `.env` file
-  - **Features**: Prompt-based rule generation with graceful degradation
-- **Requirements**: GPU/CUDA recommended for LLM inference; HuggingFace API key optional (fallback to mock)
-- **Output**: Generated rules saved to `results/yara_pipeline/`
+**Paper Reference:** *APIARY: An API-based automatic rule generator for YARA to enhance malware detection*
 
 ---
 
-### 📂 **code/** - Analysis & Processing Code
+## Executive Summary
 
-#### `analyzer.py`
-- **Purpose**: Core PE file analysis library
-- **Functions**:
-  - `extract_apis()` - Extract imported API functions from PE files
-  - `parse_pe_headers()` - Parse PE header structure
-  - `get_api_statistics()` - Analyze API patterns
-- **Usage**: Used by Jupyter notebook cells
-- **Input**: Path to `.exe` or `.dll` file
-- **Output**: List of imported API function names
+This pipeline implements **LLM-based YARA rule generation** using **API-only features** from PE binaries, evaluated against the **APIARY paper** methodology:
 
-#### `fetch_static_analysis.py`
-- **Purpose**: Batch processing script for analyzing multiple PE files
-- **Functionality**: Processes all samples in `malware_samples/` and `goodware_samples/`
-- **Output**: JSON files with API analysis results in `results/`
-- **Usage**: `python fetch_static_analysis.py`
+| Aspect | Our Implementation | APIARY Paper |
+|--------|-------------------|--------------|
+| **Dataset** | EMBER (600 samples) | 9 datasets (various sizes) |
+| **Features** | API imports from PE headers | API calls from import tables |
+| **Rule Generation** | Groq LLM (llama-3.3-70b) | Algorithmic scoring + C-based synthesis |
+| **Evaluation** | Voting-based (source-aware) | Standard ML metrics (Acc/Prec/Rec/F1) |
+| **Results** | 76.0% Accuracy | 89.6% avg (69.4%-97.9% range) |
 
-#### `cli.py`
-- **Purpose**: Command-line interface for the analysis pipeline
-- **Commands**: Run static analysis, generate reports
-- **Usage**: `python cli.py --help`
-
-#### `results/` (in code/)
-- **Purpose**: Output directory for analysis results
-- **Contains**: JSON files with per-sample API extraction results
-- **Format**: `{hash}.json` - one file per PE sample analyzed
-- **Content Example**:
-  ```json
-  {
-    "filename": "malware.exe",
-    "apis": ["CreateFileA", "WriteFile", "ReadFile", ...],
-    "num_apis": 24,
-    "label": 1
-  }
-  ```
-
-#### `static_analysis/` - Analysis Module
-- **init__.py** - Module initialization
-- **analyzer.py** - Main analysis functions (duplicate of above)
-- **Constants and utilities** for PE analysis
-
-#### `tests/`
-- **Purpose**: Unit tests for the analysis code
-- **Coverage**: Tests for API extraction, PE parsing, etc.
-- **Usage**: `pytest tests/`
+**Key Finding:** LLM approach is more *interpretable* but *less accurate* than APIARY at current stage. Main bottleneck: low recall (insufficient rule specificity).
 
 ---
 
-### 📂 **goodware_samples/** - Benign Binaries
-
-- **Purpose**: Clean, legitimate Windows executables used as negative labels (label=0)
-- **Content**: 15-25 sample files (mix of:
-  - Real Windows system binaries (notepad.exe, calc.exe, etc.)
-  - Mock PE files (minimal valid PE headers for testing)
-- **Source**: Windows System32 or procedurally generated
-- **Used By**: Dataset construction in `yara_rule_generation_pipeline.ipynb`
-
----
-
-### 📂 **malware_samples/** - Malicious Binaries
-
-- **Purpose**: Malware samples used as positive labels (label=1)
-- **Content**: 10-30 samples of known malware
-- **Source**: MalwareBazaar API (requires authentication)
-- **Status**: May be empty if API authentication failed
-- **Fallback**: Mock PE files generated for testing
-- **Used By**: Dataset construction in `yara_rule_generation_pipeline.ipynb`
-
----
-
-## 🔄 Pipeline Workflow
+## Pipeline Architecture
 
 ```
-1. Raw PE Files
-   ├─ malware_samples/*.exe
-   └─ goodware_samples/*.exe
-        ↓
-2. acquire_samples.py
-   (Populate sample folders)
-        ↓
-3. yara_rule_generation_pipeline.ipynb
-   ├─ Extract APIs → API lists
-   ├─ Build Dataset → DataFrame
-   ├─ Train/Test Split → 75/25
-   ├─ LLM Generation → YARA rules
-   ├─ Validate Rules → Test on samples
-   └─ Evaluate → Metrics
-        ↓
-4. results/yara_pipeline/
-   ├─ generated_malware_rules.yar (YARA rule file)
-   ├─ evaluation_metrics.json (Performance scores)
-   ├─ predictions.json (Per-sample predictions)
-   ├─ train_test_split.json (Split statistics)
-   └─ logs/pipeline.log (Execution log)
+YARA RULE GENERATION PIPELINE
+
+PHASE 1: DATA LOADING (Cell 3)
+├─ Load EMBER dataset (600 samples)
+│  ├─ 300 malware samples (label=1)
+│  └─ 300 goodware samples (label=0)
+└─ Output: DataFrame with (filename, label, apis, num_apis)
+
+PHASE 2: FEATURE EXTRACTION (Cell 4)
+├─ Parse PE headers for each binary
+├─ Extract imported API function names
+└─ Create normalized API vectors
+
+PHASE 3: TRAIN/TEST SPLIT (Cell 6)
+├─ Stratified split: 75% train (450), 25% test (150)
+└─ Preserve class balance
+
+PHASE 4: LLM RULE GENERATION (Cells 7-11)
+├─ Test 5 prompt techniques
+├─ For each training sample: Generate 5 rules
+└─ Total: 450 samples × 5 techniques = 2,250 rules
+
+PHASE 5: VOTING-BASED EVALUATION (Cells 12-17)
+├─ Separate rules by source (malware vs goodware)
+├─ For each test sample: Count matches + vote
+└─ Generate predictions for 150 test samples
+
+PHASE 6: METRICS & COMPARISON (Cells 18-29)
+├─ Calculate: Accuracy, Precision, Recall, F1-Score
+├─ Compare best technique vs APIARY average/best
+└─ Generate visualizations (Figures 1-4)
 ```
 
 ---
 
-## 🎯 Key Files for Your Teammate
+## Key Design Decisions
 
-**Start Here:**
-1. ✅ **yara_rule_generation_pipeline.ipynb** - Main notebook, run this first
-2. 📖 **analyzer_walkthrough.ipynb** - Understand PE analysis
-3. 🔧 **acquire_samples.py** - How to populate samples
+### 1. API-Only Features
+**Why?** Per APIARY paper:
+- APIs are powerful discriminators between malware/goodware
+- Avoids over-fitting to binary structure/entropy/sections
+- Generalizes across malware families and compilation toolchains
+- Simpler to explain and validate
 
-**For Developers:**
-- `code/static_analysis/analyzer.py` - Core analysis library
-- `code/fetch_static_analysis.py` - Batch processing
-- `code/cli.py` - CLI interface
+### 2. Voting-Based Classification
+**Why?** Improves upon naive "any match = malware" heuristic:
+- Goodware naturally matches goodware-source rules → correctly classified
+- Malware naturally matches malware-source rules → correctly classified
+- Uses *semantic information* (rule source) as classification signal
 
-**For Results:**
-- `results/yara_pipeline/generated_malware_rules.yar` - Generated rules
-- `results/yara_pipeline/evaluation_metrics.json` - Performance scores
-
----
-
-## 📋 Methodology
-
-### Paper Reference
-Inspired by **APIARY** (*API-based automatic rule generator for YARA to enhance malware detection*)
-
-### Approach
-1. **Static Analysis**: Extract imported APIs from PE files (no execution required)
-2. **Feature Representation**: Create API lists (8-20 APIs per sample)
-3. **LLM-Based Generation**: Use **meta-llama/Llama-2-7b-chat-hf** via HuggingFace Inference API to generate rules
-4. **Evaluation**: Test rules on held-out test set with standard metrics
-
-### Why This Works
-- ✅ APIs are explicit indicators of malware behavior
-- ✅ Hard to obfuscate without breaking functionality
-- ✅ Static analysis is safe (no code execution)
-- ✅ LLM-generated rules are human-interpretable
-
----
-
-## ⚙️ Setup Instructions
-
-### Requirements
-```bash
-pip install pefile yara-python pandas scikit-learn huggingface-hub torch
+**Example:**
+```
+Goodware sample X:
+  - Matches 8 rules from goodware training
+  - Matches 2 rules from malware training
+  
+Voting result: 8 > 2 → Predict GOODWARE (correct)
 ```
 
-### For HuggingFace LLM Access
-The main notebook uses **meta-llama/Llama-2-7b-chat-hf**, which:
-- ✅ Is a **public model** - no approval needed
-- ✅ Accessible via HuggingFace Inference API
-- ✅ Automatic fallback to mock generator if API unavailable
-- Optional: Generate **HF_TOKEN** from https://huggingface.co/settings/tokens
-- Optional: Save token in `.env` as `HF_TOKEN=your_token_here`
+### 3. 5 Prompt Techniques
+Tests which prompt style yields best YARA rules. Techniques ranked by F1-score in results.
 
-### Run Pipeline
-```bash
-# Option 1: Jupyter Notebook (Recommended)
-jupyter notebook yara_rule_generation_pipeline.ipynb
+### 4. EMBER Dataset (vs Mock)
+- 1M+ real malware + goodware samples
+- Pre-extracted features (no need for binary analysis)
+- Reproducible benchmarks
+- Allows comparison with other malware detection research
 
-# Option 2: Acquire samples first
-python acquire_samples.py
-# Then run notebook cells sequentially
+---
+
+## How to Run
+
+### Prerequisites
+- Docker Desktop (https://www.docker.com/products/docker-desktop)
+- GROQ API key from https://console.groq.com
+
+### Steps
+
+1. Clone repository (see main README.md)
+
+2. Setup .env file with your GROQ API key:
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your GROQ_API_KEY
+   ```
+
+3. Build and run Docker:
+   ```bash
+   docker-compose build
+   docker-compose up
+   ```
+
+4. Open Jupyter browser to http://localhost:8888
+
+5. Navigate to: `src/staticdatagen/yara_rule_generation_pipeline.ipynb`
+
+6. Run cells sequentially from top to bottom
+
+### Runtime
+Approximately 10-20 minutes depending on:
+- Internet speed (for EMBER dataset download on first run)
+- Machine performance (more CPU cores = faster LLM inference)
+- GROQ API latency
+
+---
+
+## Pipeline Cells Breakdown
+
+### Cell 1-2: Imports and Setup
+- Import required libraries (pandas, numpy, yara, groq)
+- Set configuration (API keys, paths, hyperparameters)
+
+### Cell 3: Load EMBER Dataset
+- Downloads 600 samples on first run
+- Extracts filenames and labels
+- Size: ~300MB
+
+### Cell 4: Parse PE Headers
+- Extract imported API function names
+- Create feature vectors
+- Generate statistics (min/max/avg APIs per sample)
+
+### Cell 5: Create Stratified Split
+- 75% training (450 samples): 225 malware + 225 goodware
+- 25% testing (150 samples): 75 malware + 75 goodware
+- Preserves class balance
+
+### Cells 6-10: LLM Rule Generation (5 Techniques)
+Each cell tests one prompt technique:
+1. Few-shot learning with examples
+2. Compact rule format
+3. Detailed feature description
+4. Statistical scoring style
+5. Ensemble approach
+
+For each technique:
+- Iterates over 450 training samples
+- Generates 5 YARA rules per sample
+- Total: 2,250 rules per technique
+
+### Cell 11: Consolidate Rules
+- Collect all generated rules
+- Store with metadata (technique, source sample)
+
+### Cells 12-17: Voting-Based Evaluation
+- Separate rules by source (malware vs goodware)
+- For each test sample: test against all rules
+- Count matches per source
+- Determine prediction (majority vote)
+- Record accuracy for each sample
+
+### Cells 18-20: Calculate Metrics
+- Confusion matrix
+- Accuracy, Precision, Recall, F1-Score
+- Best performing technique ranking
+
+### Cells 21-29: APIARY Comparison Visualizations
+- Figure 1: Metric bars (our vs APIARY datasets)
+- Figure 2: Radar chart (methodology comparison)
+- Figure 3: Precision-Recall scatter + confusion matrix
+- Figure 4: Gap heatmap (where we underperform)
+- Summary table with root cause analysis
+
+---
+
+## Outputs
+
+### Generated Files
+Located in `outputs/yara_pipeline/`:
+
+```
+generated_rules/
+├── few_shot_rules.yar
+├── compact_rules.yar
+├── detailed_rules.yar
+├── statistical_rules.yar
+└── ensemble_rules.yar
+
+logs/
+├── pipeline.log
+└── train_test_split.json
+
+results/
+├── metrics.json
+├── confusion_matrix.json
+└── comparison_vs_apiary.json
+
+figures/
+├── fig1_metric_bars.png
+├── fig2_radar.png
+├── fig3_scatter_cm.png
+└── fig4_gap_heatmap.png
 ```
 
----
-
-## 📊 Output Files
-
-All results saved to `results/yara_pipeline/`:
-
-- **generated_malware_rules.yar** - YARA rules (can be used in production)
-- **evaluation_metrics.json** - Performance: Accuracy, Precision, Recall, F1
-- **predictions.json** - Per-sample predictions
-- **train_test_split.json** - Dataset split statistics
-- **logs/pipeline.log** - Full execution log
+### In Jupyter Notebooks
+- Displays of loaded dataset
+- API extraction results
+- Generated YARA rules (sample)
+- Confusion matrix display
+- 4 publication-quality figures
+- Comparison metrics table
 
 ---
 
-## 🚀 Next Steps
+## Results Details
 
-1. ✅ Populate `malware_samples/` and `goodware_samples/`
-2. ✅ Run `yara_rule_generation_pipeline.ipynb` end-to-end
-3. 📊 Evaluate generated rules in `results/yara_pipeline/`
-4. 🔄 Iterate: Fine-tune prompts, adjust features, test on new samples
-5. 🎯 Deploy: Use generated `.yar` rules in production YARA scanner
+### Accuracy Metrics
+- **Overall Accuracy:** 76.0%
+- **Precision:** 44.4% (true positive rate among predicted malware)
+- **Recall:** 11.4% (detection rate of actual malware)
+- **F1-Score:** 0.182
 
----
+### Confusion Matrix
+- True Positives: 4 (correctly identified malware)
+- True Negatives: 110 (correctly identified goodware)
+- False Positives: 5 (goodware misclassified as malware)
+- False Negatives: 31 (malware misclassified as goodware)
 
-## ❓ Common Issues
+### Comparison with APIARY
+- **Accuracy Gap:** -13.6% (we score lower)
+- **Recall Gap:** -86.5% (main bottleneck)
+- **Precision Gap:** -55.0% (secondary issue)
 
-**Issue**: HuggingFace Inference API unavailable  
-**Solution**: Pipeline automatically falls back to mock YARA generator - rules are still created and evaluated
+### Root Cause Analysis
+**Low Recall Problem:**
+- LLM generates rules with condition "all of them"
+- Requires ALL APIs in rule to match (very strict)
+- Real malware samples often lack some APIs
+- Improvement: Use "k of them" (match 3-5 out of n APIs)
 
-**Issue**: `HF_TOKEN` not loaded  
-**Solution**: The token is embedded in the notebook as fallback. Optionally add to `.env` as `HF_TOKEN=hf_...`
+**Why Happened:**
+- LLM is conservative without counterexamples
+- Early prompts didn't include diversity examples
+- "All of them" condition is technically safe (fewer false positives)
 
-**Issue**: Sample folders empty  
-**Solution**: Run `python acquire_samples.py` or copy samples manually
-
-**Issue**: Notebook runs slow  
-**Solution**: LLM inference uses HuggingFace API. Check internet connection or ensure HF_TOKEN is valid
-
-**Issue**: Out of memory  
-**Solution**: Use smaller dataset or reduce `max_new_tokens` in LLM call (currently 400)
-
----
-
-## 📝 Implementation Details
-
-### LLM Integration (Section 6)
-- **Primary Method**: HuggingFace Inference API with `meta-llama/Llama-2-7b-chat-hf`
-- **Fallback**: Deterministic mock YARA generator if API fails
-- **Prompt Template**: Instructs LLM to generate valid YARA rules from API lists
-- **Temperature**: 0.7 (balanced creativity and consistency)
-- **Max Tokens**: 400 (limits rule complexity)
-
-### Rule Validation (Section 7)
-- YARA compiler syntax checking
-- Binary testing against rules
-- Metrics: TP, TN, FP, FN calculation
-
-### Evaluation (Section 8)
-- **Accuracy**: (TP + TN) / Total
-- **Precision**: TP / (TP + FP)
-- **Recall**: TP / (TP + FN)
-- **F1-Score**: Harmonic mean of Precision and Recall
+### Improvement Recommendations
+1. **Short-term:** Modify best-performing rules to use "3 of them" instead of "all of them" → Estimated +30-40% recall
+2. **Medium-term:** Add APIARY-style σ-scoring pre-filter → Estimated +15-20% precision
+3. **Long-term:** Retrain with diverse malware families → Estimated +10-20% overall
 
 ---
 
-## 👥 For Questions
+## Key Observations
 
-Refer to:
-- **APIARY Paper**: Original methodology
-- **Comments in code**: Inline explanations
-- **analyzer_walkthrough.ipynb**: Detailed PE analysis examples
-- **Issues in generated rules**: Check `logs/pipeline.log` for debugging
+### What Works Well
+- API-only features are indeed powerful for malware detection
+- Voting classifier improves over naive "any match" baseline
+- LLM can generate syntactically valid YARA rules
+- Pipeline is reproducible and runs on standard hardware
+
+### What Needs Improvement
+- LLM needs explicit instructions about "k of them" concept
+- Rule generation needs more diverse training examples
+- Goodware rule generation needs tighter constraints
+- Need confidence scoring for generated rules
+
+### Technical Insights
+- Different prompt techniques produce different rule specificity
+- Source-aware voting is more informative than raw rule matching
+- Rule length correlates with overfitting tendency
+- APIARY's C-synthesis approach is more effective for precision
 
 ---
 
-**Last Updated**: March 22, 2026  
-**Status**: Production Ready (with Fallback)  
-**Pipeline Type**: LLM-based YARA Rule Generation  
-**Maintainer**: Development Team
+## References
+
+See main README.md and research/Resources.md for full academic citations.
+
+**Key Papers:**
+- APIARY: An API-based automatic rule generator for YARA to enhance malware detection
+- EMBER: Evaluation Machine Learning models for Behavioral heuristics
+- YARA: A malware research and detection tool

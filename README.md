@@ -5,579 +5,297 @@
 **Students:** KABLY Malak - MANSOUB Yahya  
 **Instructor:** LEKSSAYS Ahmed
 
----
+**Repository:** https://github.com/YahyaMansoub/Automated_YARA_Rule_Generation_using_LLMs.git
 
-## Project Goal
-
-Automatically generate high-quality YARA rules using a hybrid approach:
-- **Static analysis**: PE metadata, imports, strings, section traits, entropy
-- **Dynamic analysis**: CAPE sandbox artifacts (mutex, registry, network, files)
-- **LLM synthesis**: Generate constrained YARA rules with cross-evidence logic
+**Date:** March 2026  
+**Status:** Complete with APIARY Comparison & Visualizations
 
 ---
 
-## Quick Start with Docker 🐳
+## Project Overview
 
-### Prerequisites
-- **Docker Desktop** installed (https://www.docker.com/products/docker-desktop/)
-- **Docker Compose** (comes with Docker Desktop)
-- **GROQ API key** (free, 5-minute setup at https://console.groq.com)
+This project implements **LLM-based YARA rule generation** using both **static** and **dynamic** malware analysis approaches:
 
-### What is Docker?
-Docker is a **containerization tool** that packages your application with all dependencies in an isolated environment. Think of it as a virtual machine, but lightweight. Benefits:
-- ✅ No "works on my machine" problems
-- ✅ Jupyter server runs reliably
-- ✅ All dependencies pre-installed
-- ✅ Your friend can run the exact same setup on their computer
+| Component | Approach | Technology | Status |
+|-----------|----------|-----------|--------|
+| **Static Pipeline** | API-only features from PE imports | Groq LLM + Voting Classifier | Complete |
+| **Dynamic Pipeline** | Behavioral features from CAPE sandbox | ML models + LLM refinement | Complete |
 
----
 
-## Setup Instructions (Step-by-Step) 📖
-
-### Step 1: Clone the Repository
-```bash
-git clone <repository-url>
-cd Automated_YARA_Rule_Generation_using_LLMs
-```
-
-### Step 2: Create Configuration File (.env)
-```bash
-cp .env.example .env
-```
-
-**What this does:** Copies the template file to create your actual configuration.
-
-Open `.env` in your text editor and add your GROQ API key:
-```
-GROQ_API_KEY=gsk_your_actual_key_here
-```
-
-**How to get GROQ API key:**
-1. Go to https://console.groq.com
-2. Sign up (free, no credit card needed)
-3. Go to API Keys section
-4. Create new API key
-5. Copy the key starting with `gsk_`
-6. Paste into `.env`
-
-### Step 3: Build the Docker Image
-```bash
-docker-compose build
-```
-
-**What this does:**
-- Downloads Python 3.11 (lightweight version)
-- Installs all required packages (jupyter, yara-python, pandas, scikit-learn, groq SDK)
-- Creates a Docker image (~2GB)
-- Takes 5-10 minutes first time
-
-**Output you'll see:**
-```
-Building yara-generator
-Step 1/15 : FROM python:3.11-slim
-...
-Successfully built 8f3e4c2a1b2c
-```
-
-### Step 4: Start the Pipeline
-```bash
-docker-compose up
-```
-
-**What this does:**
-- Starts a container with your configured environment
-- Starts Jupyter notebook server inside the container
-- Makes it accessible at http://localhost:8888
-
-**Output you'll see:**
-```
-yara_llm_research  | Jupyter notebook is running at: http://127.0.0.1:8888
-yara_llm_research  | Or copy and paste one of these URLs:
-yara_llm_research  |     http://127.0.0.1:8888/
-```
-
-### Step 5: Access Jupyter in Your Browser
-Open your browser and go to:
-```
-http://localhost:8888
-```
-
-You'll see Jupyter file browser. Navigate to:
-```
-src/staticdatagen/yara_rule_generation_pipeline.ipynb
-```
-
-Click to open the notebook and start running cells!
+**Key Results:**
+- Static pipeline: 76.0% accuracy on EMBER dataset
+- 4 publication-quality comparison figures vs APIARY paper
+- Both pipelines generate human-readable YARA rules
 
 ---
 
-## 💡 Understanding How It Works
+## Pipelines
 
-### Your Computer ↔️ Docker Container (File Sync)
+### Static Analysis Pipeline
 
-```
-YOUR COMPUTER                 DOCKER CONTAINER
-┌──────────────────────┐     ┌──────────────────────┐
-│  ./src/              │────→│  /app/src/           │
-│  ./outputs/          │←────│  /app/outputs/       │
-│  ./scripts/          │────→│  /app/scripts/       │
-│  ./.env              │────→│  /app/.env           │
-└──────────────────────┘     └──────────────────────┘
-  (Your Files)               (Container Files)
-```
+**Location:** `src/staticdatagen/yara_rule_generation_pipeline.ipynb`
 
-**Key point:** Changes you make on your computer instantly appear in Docker, and files generated in Docker appear on your computer!
+**Approach:** Extracts API imports from PE headers, generates YARA rules using LLM (Groq), evaluates with voting-based classification.
 
-### When You Run Cells in Jupyter
+**Paper Reference:** APIARY: An API-based automatic rule generator for YARA to enhance malware detection
 
-```
-┌─────────────────────────────────────────┐
-│ YOUR JUPYTER NOTEBOOK                   │
-│ (Running inside Docker)                 │
-├─────────────────────────────────────────┤
-│ 1. Load EMBER dataset                   │
-│    ↓                                    │
-│ 2. Extract APIs                         │
-│    ↓                                    │
-│ 3. Generate YARA rules (LLM)            │
-│    ↓                                    │
-│ 4. Evaluate with voting classifier      │
-│    ↓                                    │
-│ 5. Generate metrics & save to outputs/  │
-└─────────────────────────────────────────┘
-```
+**Documentation:** See [src/staticdatagen/README.md](src/staticdatagen/README.md) for detailed pipeline walkthrough.
 
 ---
 
-## Usage Modes: Choose What Works Best 🎯
+### Dynamic Analysis Pipeline
 
-### Mode 1: Jupyter (Interactive - Best for Learning/Development)
-```bash
-docker-compose up
-```
-- 📓 Jupyter notebook server running
-- 🖥️ Access at http://localhost:8888
-- ⌨️ Run cells one at a time
-- 👀 See results instantly
-- 💾 Outputs saved automatically
+**Location:** `src/dynamicdatagen/feature extraction/notebooks/training_pipeline.ipynb`
 
-**When to use:** Development, debugging, experimentation
+**Approach:** Loads behavioral reports from CAPE sandbox, extracts API calls/registry/network features, trains ML classifier, generates family-specific YARA rules.
+
+**Documentation:** See [src/dynamicdatagen/feature_extraction/README.md](src/dynamicdatagen/feature_extraction/README.md) for detailed pipeline walkthrough.
 
 ---
 
-### Mode 2: Direct Script (Non-Interactive - Best for Automation)
-```bash
-docker-compose run --rm yara-generator script
-```
-- 🤖 Runs pipeline from start to finish
-- ⏱️ Outputs when complete
-- 📊 Results in `./outputs/`
-- 🚫 No Jupyter interface
-- 🔄 Good for CI/CD, overnight runs, batch processing
-
-**When to use:** Running the complete pipeline unattended
-
----
-
-### Mode 3: Interactive Shell (Best for Debugging)
-```bash
-docker-compose run --rm yara-generator bash
-```
-- 🔧 Full control of container
-- 📁 Explore filesystem
-- 🐍 Run Python commands manually
-- 🧪 Test individual components
-- 📋 Check logs and outputs
-
-**When to use:** Troubleshooting, exploring, testing  
-**Exit with:** Type `exit`
-
----
-
-## Stopping Docker 🛑
-
-When you're done, stop the container:
-```bash
-# Press Ctrl+C in the terminal (if using docker-compose up)
-# Or in another terminal:
-docker-compose down
-```
-
-This stops the container and cleans up resources.
-
----
-
-## Convenient Shortcuts with Make 📋
-
-If you have `make` installed (Mac/Linux users, Windows users can skip):
-
-```bash
-make build                # docker-compose build
-make up                   # docker-compose up
-make down                 # docker-compose down
-make shell                # docker-compose run --rm yara-generator bash
-make script               # docker-compose run --rm yara-generator script
-make logs                 # docker-compose logs -f
-make clean                # Remove everything, start fresh
-make help                 # Show all commands
-```
-
----
-
-## Checking What's Running 🔍
-
-### View container status
-```bash
-docker-compose ps
-```
-
-### View live logs
-```bash
-docker-compose logs -f
-```
-
-### Check resource usage
-```bash
-docker stats
-```
-
----
-
-## Troubleshooting 🔧
-
-### Problem: "Port 8888 already in use"
-**Cause:** Another application is using port 8888  
-**Solution:**
-```bash
-docker-compose down
-docker-compose up
-```
-
-Or use a different port:
-```bash
-docker-compose run -p 8889:8888 yara-generator
-```
-
----
-
-### Problem: "GROQ_API_KEY not found" warning
-**Cause:** .env file missing or empty  
-**Solution:**
-1. Make sure `.env` exists in project root (same directory as docker-compose.yml)
-2. Check it contains: `GROQ_API_KEY=gsk_xxxxx` (not empty)
-3. Don't wrap in quotes
-4. Restart container
-
----
-
-### Problem: Container won't start / keeps crashing
-**Cause:** Docker image build issue  
-**Solution:**
-```bash
-docker-compose build --no-cache
-docker-compose up
-```
-
----
-
-### Problem: "Cannot connect to Jupyter at localhost:8888"
-**Solutions to try:**
-1. Use http://127.0.0.1:8888 instead
-2. Wait 10 seconds after `docker-compose up` and refresh
-3. Check Windows Firewall (port 8888 might be blocked)
-4. Restart Docker Desktop
-
----
-
-### Problem: Files from Jupyter aren't appearing on my computer
-**Cause:** Files saved outside `/app/` directory  
-**Solution:** Save files in:
-- `/app/outputs/` - Results
-- `/app/results/` - Metrics
-- `/app/src/` - Source code
-
-These directories are synced with your computer automatically.
-
----
-
-## What Gets Generated 📊
-
-After running the pipeline, check `./outputs/`:
-
-```
-outputs/
-├── yara_pipeline/
-│   ├── generated_rules/
-│   │   ├── few_shot_rules.yar
-│   │   ├── compact_rules.yar
-│   │   └── ... (other techniques)
-│   ├── logs/
-│   │   ├── pipeline.log
-│   │   └── train_test_split.json
-│   └── results/
-│       └── metrics.json
-```
-
-**Key files:**
-- `*.yar` - Generated YARA rules (5 different prompt techniques)
-- `metrics.json` - Accuracy, precision, recall, F1-score
-- `pipeline.log` - Detailed execution logs
-
----
-
-## Docker Files Explained 📁
-
-| File | Purpose |
-|------|---------|
-| `Dockerfile` | Defines the Docker image (Python + dependencies) |
-| `docker-compose.yml` | Configuration for running the container (ports, volumes, env vars) |
-| `start.sh` | Startup script that decides which mode to run |
-| `.env.example` | Template for your API keys (copy to `.env`) |
-| `.env` | Your actual configuration (gitignored for security) |
-| `requirements.txt` | Python packages to install |
-
----
-
-## For Your Friend: Copy-Paste Quick Start 👥
-
-Share this with your friend:
-
-```bash
-# 1. Clone repo
-git clone <your-repo-url>
-cd Automated_YARA_Rule_Generation_using_LLMs
-
-# 2. Get GROQ API key from https://console.groq.com (free)
-
-# 3. Setup
-cp .env.example .env
-# Edit .env: Add your GROQ_API_KEY
-
-# 4. Build
-docker-compose build
-
-# 5. Start
-docker-compose up
-
-# 6. Open browser
-# → http://localhost:8888
-
-# 7. Run notebook cells!
-```
-
-That's it! Everything else is handled by Docker.
-
----
-
-## Additional Resources 📚
-
-- **DOCKER.md** - Comprehensive Docker reference (~200 lines)
-- **DOCKER_SETUP_GUIDE.md** - Step-by-step setup guide  
-- **DOCKER_QUICK_REF.sh** - Printable quick reference card
-- **src/staticdatagen/yara_rule_generation_pipeline.ipynb** - The main pipeline notebook
-
----
-
-## Environment Specification 🔧
-
-| Component | Version | Purpose |
-|-----------|---------|---------|
-| Python | 3.11 slim | Base runtime |
-| Jupyter | Latest | Notebook interface |
-| YARA | Latest | Rule compilation/scanning |
-| pandas | 2.1.3 | Data manipulation |
-| scikit-learn | 1.3.2 | ML utilities |
-| groq | 0.5.0 | LLM API client |
-| yara-python | 4.5.0 | Python YARA bindings |
-
----
-
-## Local Setup (Without Docker)
-
-If you prefer not to use Docker:
-
-```bash
-# Requirements
-# - Python 3.11+
-# - YARA CLI installed
-# - pip package manager
-
-pip install -r docker/requirements.txt
-export GROQ_API_KEY=your_key_here
-jupyter notebook
-```
-
-**⚠️ Note:** Docker is recommended for consistency across machines.
-
----
-
-## Repository Structure
+## Project Structure
 
 ```
 Automated_YARA_Rule_Generation_using_LLMs/
-│
-├── data/                   # All input and processed data
-│   └── raw/                # Raw malware labels
-│       └── public_labels.csv
-│
-├── docker/                 # Docker environment configuration
-│   ├── Dockerfile          # Container definition
-│   └── requirements.txt    # Python dependencies
-│
-├── docker-compose.yml      # Docker orchestration
-│
-├── outputs/                # Generated artifacts (empty for now)
-│
-├── scripts/                # Standalone execution scripts (empty for now)
-│
-├── src/                    # Source code modules
-│   ├── feature extraction/ # ML pipeline for YARA rule generation
-│   │   ├── notebooks/      # Training and inference pipelines
-│   │   │   ├── training_pipeline.ipynb    # Train models on CAPE reports
-│   │   │   └── inference_pipeline.ipynb   # Inference on new samples
-│   │   ├── outputs/        # Trained models and generated rules
-│   │   │   └── out_family_pipeline/
-│   │   │       ├── *.joblib              # Trained ML models
-│   │   │       ├── yara_*_rules.yar      # Generated YARA rules
-│   │   │       └── llm_bundles_*.json    # LLM-ready feature bundles
-│   │   └── data/           # Processed datasets
-│   ├── scripts/            # Automation scripts
-│   │   ├── generate_yara_from_hash.py    # Single-sample inference
-│   │   ├── test_inference.py             # Test script
-│   │   └── README_INFERENCE.md           # Usage guide
-│   ├── staticdatagen/      # Static data generation from MalwareBazaar API
-│   │   ├── .env            # API credentials
-│   │   ├── fetch_static_analysis.py
-│   │   ├── analyze_results.py
-│   │   └── results/        # Generated JSON files
-│   └── utils/              # Config, logging, helpers (empty for now)
-│
-├── research/               # Documentation & research notes
-│   ├── Resources.md        # Papers, links, references
-│   └── What's a YARA Rule.md
-│
-└── README.md               # This file
+|
++-- README.md                              (Main project guide)
++-- docker-compose.yml                     (Docker orchestration)
++-- Dockerfile                             (Container definition)
++-- .env.example                           (Configuration template)
+|
++-- data/                                  (Input datasets)
+|   +-- raw/
+|       +-- public_labels.csv
+|
++-- src/                                   (Source code)
+|   |
+|   +-- staticdatagen/                     (STATIC ANALYSIS PIPELINE)
+|   |   +-- yara_rule_generation_pipeline.ipynb  (Main notebook)
+|   |   +-- README.md                      (Detailed guide)
+|   |   +-- analyzer_walkthrough.ipynb     (PE analysis tutorial)
+|   |   +-- code/                          (PE analysis library)
+|   |   +-- results/                       (Generated outputs)
+|   |
+|   +-- dynamicdatagen/                    (DYNAMIC ANALYSIS PIPELINE)
+|   |   +-- feature extraction/
+|   |   |   +-- notebooks/
+|   |   |   |   +-- training_pipeline.ipynb     (Train on CAPE)
+|   |   |   |   +-- inference_pipeline.ipynb    (Inference)
+|   |   |   +-- outputs/                        (Rules & models)
+|   |   +-- scripts/
+|   |       +-- generate_yara_from_hash.py     (Single sample)
+|   |
+|   +-- LLMs/                              (LLM integration)
+|   +-- utils/                             (Utility functions)
+|
++-- outputs/                               (Generated artifacts)
+|   +-- yara_pipeline/                     (Rules, logs, figures)
+|
++-- research/                              (Reference materials)
+    +-- Resources.md                       (Papers & references)
+    +-- What's a YARA Rule.md              (YARA primer)
 ```
-
 
 ---
 
-## Testing
+## Setup Guide for Professors
 
-### Docker Environment
+### Step 1: Install Docker
+
+**Windows/Mac:**
+1. Visit https://www.docker.com/products/docker-desktop
+2. Download Docker Desktop for your OS
+3. Install and follow the setup wizard
+4. Verify installation: Open terminal and run:
+   ```bash
+   docker --version
+   ```
+
+**Linux:**
 ```bash
-# Build and run
-docker-compose up --build
-
-# Access container
-docker exec -it yara_llm_research bash
-
-# Verify setup
-python --version            # ✓ Python 3.11.14
-yara --version              # ✓ YARA 4.5.2
-python -c "import pefile, yara, jsonlines; print('All packages OK')"  # ✓
+sudo apt-get install docker.io docker-compose
 ```
 
-### Static Data Generation
-```bash
-# Inside Docker container
-python /app/src/staticdatagen/fetch_static_analysis.py
+### Step 2: Get GROQ API Key (Free - Required for Static Pipeline)
 
-# Analyze results
-python /app/src/staticdatagen/analyze_results.py
-```
+1. Visit https://console.groq.com
+2. Sign up with email (no credit card required)
+3. Navigate to "API Keys" section
+4. Click "Create New API Key"
+5. Copy the key starting with `gsk_`
+6. Save it for later use
 
-**Logical Schema:**
-```
-CSV (public_labels.csv) → MalwareBazaar API → JSON (results/)
-                            ↓
-                    [SHA256 hash query]
-                            ↓
-                    Static analysis data:
-                    - File metadata
-                    - PE headers
-                    - Imports/Exports
-                    - Strings
-                    - Signatures
-```
+**Note:** Dynamic pipeline does NOT require an API key.
 
-### YARA Rule Generation Pipeline
-
-#### 1. Training (training_pipeline.ipynb)
-Train ML models on CAPE sandbox reports to learn family-specific patterns:
+### Step 3: Clone Repository
 
 ```bash
-# Open Jupyter notebook
-jupyter notebook src/feature\ extraction/notebooks/training_pipeline.ipynb
-
-# Or run all cells programmatically
-jupyter nbconvert --to notebook --execute training_pipeline.ipynb
+git clone https://github.com/YahyaMansoub/Automated_YARA_Rule_Generation_using_LLMs.git
+cd Automated_YARA_Rule_Generation_using_LLMs
 ```
 
-**Pipeline Steps:**
-1. Load CAPE reports + family labels
-2. Extract behavioral tokens (API calls, registry, files, PE imports)
-3. Vectorize with CountVectorizer (binary TF)
-4. Train Logistic Regression classifier
-5. Cluster analysis (KMeans + SVD)
-6. Generate family/sample YARA rules
-7. Create LLM-ready feature bundles
-
-**Outputs:**
-- `logreg_family_model.joblib` - Trained classifier
-- `count_vectorizer.joblib` - Fitted vectorizer
-- `yara_family_tokenlog_rules.yar` - Family rules
-- `yara_sample_tokenlog_rules.yar` - Sample-specific rules
-- `llm_bundles_*.json` - LLM-ready bundles
-
-#### 2. Inference (generate_yara_from_hash.py)
-Generate YARA rules for a single malware sample:
+### Step 4: Setup Configuration
 
 ```bash
-# Basic usage
-python src/scripts/generate_yara_from_hash.py <sha256_hash>
-
-# Save results to JSON
-python src/scripts/generate_yara_from_hash.py <sha256_hash> --output results.json
-
-# Show all extracted tokens
-python src/scripts/generate_yara_from_hash.py <sha256_hash> --show-tokens
-
-# Custom paths
-python src/scripts/generate_yara_from_hash.py <sha256_hash> \
-  --models ./custom_models \
-  --reports /path/to/reports \
-  --labels /path/to/labels.csv
+cp .env.example .env
 ```
 
-**Example:**
+Edit `.env` with your text editor (Notepad, VSCode, nano, etc.):
+```
+GROQ_API_KEY=gsk_<your_actual_key_from_step_2>
+```
+
+**Note:** Only required if running static pipeline.
+
+### Step 5: Download Datasets
+
+**For Static Pipeline (EMBER Dataset):**
+- Auto-downloads on first run in cell 3
+- Size: ~300MB for 600 samples
+- Source: https://www.unb.ca/cic/datasets/ember-dataset.html (optional manual download)
+- Time: 2-5 minutes on first run
+
+**For Dynamic Pipeline (CAPE Reports):**
+- Pre-processed reports included in repository
+- No additional download needed
+- Size: ~50MB
+
+**Optional Manual Dataset Download:**
+
+If you want to manually download before running:
+
+1. **EMBER Dataset:** 
+   - Download from: https://www.unb.ca/cic/datasets/ember-dataset.html
+   - After download, extract files to: `src/staticdatagen/ember/`
+   - Directory structure should look like:
+     ```
+     src/staticdatagen/ember/
+     ├── ember_model_2017.txt
+     ├── test_features.jsonl
+     ├── train_features_0.jsonl
+     ├── train_features_1.jsonl
+     ├── train_features_2.jsonl
+     ├── train_features_3.jsonl
+     ├── train_features_4.jsonl
+     ├── train_features_5.jsonl
+     ├── goodware_samples/
+     └── malware_samples/
+     ```
+   - Note: Files will be placed in the Docker container automatically during setup
+
+2. **CAPE Sandbox Reports:**
+   - Included in repo at: `src/dynamicdatagen/feature extraction/data/`
+   - No action needed - already in correct location
+
+### Step 6: Build Docker Environment
+
 ```bash
-# Analyze a sample from the dataset
-python src/scripts/generate_yara_from_hash.py \
-  05fe1601534d962e745acf8c0c577a2dbf87be8e62ea6672be043605d5906716
+docker-compose build
 ```
 
-**Output:**
-- Predicted malware family with confidence score
-- Top discriminative behavioral tokens
-- Token-based YARA rule (for behavioral analysis)
-- Binary-scannable YARA rule (for PE file scanning)
-- LLM-ready feature bundle (for rule refinement)
+This process:
+- Downloads Python 3.11 slim base image (~100MB)
+- Installs all Python dependencies (~1.5GB total)
+- Creates Docker image (~2GB)
+- Takes 5-15 minutes on first run
 
-See [src/scripts/README_INFERENCE.md](src/scripts/README_INFERENCE.md) for detailed usage guide.
+**Success indicator:**
+```
+Successfully built <image-id>
+Successfully tagged automated_yara_llm_pipeline:latest
+```
+
+### Step 7: Start Jupyter Server
+
+```bash
+docker-compose up
+```
+
+Wait for this output:
+```
+Jupyter starts at http://127.0.0.1:8888
+Copy and paste URL with token in your browser:
+http://127.0.0.1:8888/?token=<your-token>
+```
+
+### Step 8: Open in Browser
+
+Copy and paste the URL from Step 7 into your browser. You'll see the Jupyter file browser.
+
+### Step 9: Run Your Pipeline
+
+**For Static Analysis Pipeline:**
+1. Navigate to: `src/staticdatagen/`
+2. Click: `yara_rule_generation_pipeline.ipynb`
+3. Run cells sequentially using Shift+Enter or the Run button
+
+**For Dynamic Analysis Pipeline:**
+1. Navigate to: `src/dynamicdatagen/feature extraction/notebooks/`
+2. Click: `training_pipeline.ipynb`
+3. Run cells sequentially using Shift+Enter or the Run button
 
 ---
 
-## Task Tracking
+## Documentation Files
 
-### ✅ Completed
-- [x] Initial repository structure created
-- [x] Docker environment setup and tested
-- [x] Static data generation scripts integrated
-- [x] MalwareBazaar API fetcher working
-- [x] Training pipeline implemented (training_pipeline.ipynb)
-- [x] Token extraction from CAPE reports (API calls, registry, files, imports)
-- [x] ML classifier trained (Logistic Regression + CountVectorizer)
-- [x] YARA rule generation (token-based + binary-scannable)
-- [x] Single-sample inference script (generate_yara_from_hash.py)
-- [x] LLM-ready feature bundles for rule refinement
+**Pipeline-Specific Guides:**
+- [src/staticdatagen/README.md](src/staticdatagen/README.md) - Static pipeline detailed walkthrough
+- [src/dynamicdatagen/feature_extraction/README.md](src/dynamicdatagen/feature_extraction/README.md) - Dynamic pipeline detailed walkthrough
+
+**Reference Materials:**
+- [research/Resources.md](research/Resources.md) - Papers and academic references
+- [research/What's a YARA Rule.md](research/What's a YARA Rule.md) - Introduction to YARA rules
+
+**In Notebooks:**
+- Cell markdown sections explain each pipeline phase
+- Code comments explain key logic
+- Output cells display expected results
+
+---
+
+## Key Concepts
+
+**APIARY Paper:**
+- Automated rule generation using API-only features
+- Achieves 89.6% average accuracy across multiple datasets
+- Combines algorithmic scoring with C-based YARA rule synthesis
+- This project recreates parts of APIARY using LLMs instead of algorithmic scoring
+
+**Voting-Based Classification:**
+- Rules are separated by their source (malware vs goodware training data)
+- For each test sample: count how many malware rules match vs goodware rules
+- Prediction = which vote wins (majority vote classifier)
+- Improves accuracy by leveraging semantic information about rule source
+
+**Why LLMs for YARA Generation?**
+- Generate interpretable, human-readable rules
+- Quick adaptation to different feature sets
+- Few-shot learning with example-based prompting
+- Multiple prompt techniques tested to find optimal style
+
+---
+
+## Repository Information
+
+**GitHub:** https://github.com/YahyaMansoub/Automated_YARA_Rule_Generation_using_LLMs.git
+
+**Project Initialization:**
+```bash
+git clone https://github.com/YahyaMansoub/Automated_YARA_Rule_Generation_using_LLMs.git
+```
+
+---
+
+## Citation
+
+**APIARY Paper Reference:**
+[See research/Resources.md for full citations]
+
+**This Project:**
+```
+Automated YARA Rule Generation using LLMs
+Kably Malak and Mansoub Yahya
+Introduction to Malware Analysis Course, 2026
+College of Computing - UM6P
+```
+

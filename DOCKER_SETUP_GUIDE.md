@@ -1,37 +1,37 @@
 # YARA Pipeline Docker - Complete Setup Guide
 
-## 🎯 What We've Set Up
+## What We've Set Up
 
 You now have a complete Docker environment for your YARA rule generation pipeline:
 
-✅ **Updated Dockerfile** with all dependencies (Jupyter, pandas, scikit-learn, groq SDK)  
-✅ **Updated requirements.txt** with all ML/LLM packages  
-✅ **Updated docker-compose.yml** with Jupyter port and environment variables  
-✅ **start.sh script** - intelligent startup that handles multiple modes  
-✅ **Makefile** - convenient shortcuts for common commands  
-✅ **DOCKER.md** - comprehensive documentation  
-✅ **.env.example** - template for configuration  
+[DONE] **Updated Dockerfile** with all dependencies (Jupyter, pandas, scikit-learn, groq SDK)  
+[DONE] **Updated requirements.txt** with all ML/LLM packages  
+[DONE] **Updated docker-compose.yml** with Jupyter port and environment variables  
+[DONE] **start.sh script** - intelligent startup that handles multiple modes  
+[DONE] **Makefile** - convenient shortcuts for common commands  
+[DONE] **DOCKER.md** - comprehensive documentation  
+[DONE] **.env.example** - template for configuration  
 
 ---
 
-## 📋 Files Created/Updated
+## Files Created/Updated
 
 ```
-├── Dockerfile                    # ✅ Updated with Jupyter + all deps
-├── requirements.txt              # ✅ Updated with ML packages
-├── docker-compose.yml            # ✅ Updated with ports + env vars
-├── start.sh                       # ✨ NEW - smart startup script
-├── Makefile                       # ✨ NEW - convenient commands
-├── .env.example                  # ✨ NEW - API key template
-├── DOCKER.md                      # ✨ NEW - full Docker guide
-├── DOCKER_QUICK_REF.sh           # ✨ NEW - quick reference card
-├── scripts/run_pipeline.py       # ✨ NEW - non-interactive runner
-└── README.md                      # ✅ Updated with Docker quick start
+├── Dockerfile                    # [UPDATED] with Jupyter + all deps
+├── requirements.txt              # [UPDATED] with ML packages
+├── docker-compose.yml            # [UPDATED] with ports + env vars
+├── start.sh                       # [NEW] smart startup script
+├── Makefile                       # [NEW] convenient commands
+├── .env.example                  # [NEW] API key template
+├── DOCKER.md                      # [NEW] full Docker guide
+├── DOCKER_QUICK_REF.sh           # [NEW] quick reference card
+├── scripts/run_pipeline.py       # [NEW] non-interactive runner
+└── README.md                      # [UPDATED] with Docker quick start
 ```
 
 ---
 
-## 🚀 First Time Setup (5 Minutes)
+## First Time Setup (5 Minutes)
 
 ### Step 1: Create .env file
 
@@ -74,7 +74,7 @@ Open that URL in your browser → Jupyter loads
 
 ---
 
-## 💻 How to Use
+## How to Use
 
 ### Mode 1: Jupyter Notebook (Default - Best for Development)
 
@@ -127,7 +127,7 @@ Exit with: `exit`
 
 ---
 
-## ⚙️ Using Make (Shortcut Commands)
+## Using Make (Shortcut Commands)
 
 If you have `make` installed:
 
@@ -146,7 +146,7 @@ For Windows users without Make, use `docker-compose` commands directly (see DOCK
 
 ---
 
-## 🛠️ Accessing Generated Files
+## Accessing Generated Files
 
 Everything you generate is automatically synced:
 
@@ -161,7 +161,7 @@ No manual syncing needed! Changes on your computer appear in Docker instantly.
 
 ---
 
-## 🔍 Checking Container Status
+## Checking Container Status
 
 ### Logs
 ```bash
@@ -180,7 +180,7 @@ docker stats
 
 ---
 
-## 🐛 Common Issues & Fixes
+## Common Issues & Fixes
 
 ### "Port 8888 already in use"
 ```bash
@@ -206,7 +206,7 @@ docker-compose up
 
 ---
 
-## 📊 Environment Spec
+## Environment Spec
 
 | Component | Version | Purpose |
 |-----------|---------|---------|
@@ -219,7 +219,7 @@ docker-compose up
 
 ---
 
-## 💾 Volume Mounts (Live Syncing)
+## Volume Mounts (Live Syncing)
 
 Your files are mounted into container:
 
@@ -231,11 +231,11 @@ Host               Container
 ./data       →    /app/data
 ```
 
-**Edit file on your PC → Changes in container instantly** ✨
+**Edit file on your PC → Changes in container instantly**
 
 ---
 
-## 🔐 Security Notes
+## Security Notes
 
 - `.env` is in `.gitignore` (API keys won't leak!)
 - Container has `PYTHONUNBUFFERED=1` (real-time logs)
@@ -243,7 +243,7 @@ Host               Container
 
 ---
 
-## 📚 Documentation Files
+## Documentation Files
 
 - **DOCKER.md** - Full Docker guide (50+ sections)
 - **DOCKER_QUICK_REF.sh** - Print-friendly reference card
@@ -253,7 +253,7 @@ Host               Container
 
 ---
 
-## ✨ Example Workflows
+## Example Workflows
 
 ### Workflow 1: Development with Jupyter
 ```bash
@@ -280,20 +280,20 @@ exit
 
 ---
 
-## 🎯 Next Steps
+## Next Steps
 
-1. ✅ Setup complete!
-2. 🏗️ Build: `docker-compose build`
-3. 🚀 Start: `docker-compose up`
-4. 📓 Open: http://localhost:8888
-5. 🎓 Run notebook cells
+1. [DONE] Setup complete!
+2. [BUILD] Build: `docker-compose build`
+3. [START] Start: `docker-compose up`
+4. [OPEN] Open: http://localhost:8888
+5. [RUN] Run notebook cells
 
 ---
 
-## 💬 Help
+## Help
 
 - Check DOCKER.md for detailed guide
 - Run: `docker-compose logs -f` to see what's happening
 - Try: `docker-compose down && docker-compose up` to restart fresh
 
-Happy analyzing! 🛡️
+Happy analyzing!

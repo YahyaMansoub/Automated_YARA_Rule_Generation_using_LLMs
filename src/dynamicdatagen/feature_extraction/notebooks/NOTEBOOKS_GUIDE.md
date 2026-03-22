@@ -33,7 +33,7 @@ This guide explains the purpose of each notebook and when to use them.
 
 ---
 
-## 🔬 Exploratory Notebooks
+## Exploratory Notebooks
 
 ### `exploratory/cape_dataset_analysis.ipynb`
 **Purpose**: Comprehensive exploratory data analysis of the CAPE dataset
@@ -50,7 +50,7 @@ This guide explains the purpose of each notebook and when to use them.
 - Choosing families for analysis
 - Creating visualizations for reports/papers
 
-**Documentation**: ✅ Has explanatory markdown cells
+**Documentation**: [DONE] Has explanatory markdown cells
 
 ---
 
@@ -69,7 +69,7 @@ This guide explains the purpose of each notebook and when to use them.
 - Debugging classification issues
 - Prototyping new tokenization strategies
 
-**Documentation**: ✅ Has explanatory markdown cells
+**Documentation**: [DONE] Has explanatory markdown cells
 
 ---
 
@@ -88,7 +88,7 @@ This guide explains the purpose of each notebook and when to use them.
 - Understanding cross-family classification challenges
 - Developing new feature engineering techniques
 
-**Documentation**: ✅ Has explanatory markdown cells
+**Documentation**: [DONE] Has explanatory markdown cells
 
 ---
 
@@ -109,11 +109,11 @@ This guide explains the purpose of each notebook and when to use them.
 - Testing new feature extraction ideas
 - Creating test cases for new functions
 
-**Documentation**: ✅ Fully documented with 12 detailed markdown cells
+**Documentation**: [DONE] Fully documented with 12 detailed markdown cells
 
 ---
 
-## 📖 Documentation
+## Documentation
 
 ### `documentation/dynamic_analysis_yara_strings.md`
 **Purpose**: Notes and research on dynamic analysis features for YARA rules
@@ -163,11 +163,11 @@ No generic names like "test_1" or "explore_2" - every name tells you what's insi
 ## Code Preservation
 
 **Important**: All notebooks preserve 100% of original code functionality:
-- ❌ No code logic changes
-- ❌ No algorithm modifications
-- ❌ No parameter changes
-- ✅ Only added markdown documentation
-- ✅ Only renamed files for clarity
-- ✅ Only reorganized folder structure
+- [NOT DONE] No code logic changes
+- [NOT DONE] No algorithm modifications
+- [NOT DONE] No parameter changes
+- [DONE] Only added markdown documentation
+- [DONE] Only renamed files for clarity
+- [DONE] Only reorganized folder structure
 
 All original experiments and analyses remain intact and reproducible.
