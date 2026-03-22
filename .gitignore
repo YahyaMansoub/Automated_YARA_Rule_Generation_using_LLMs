@@ -12,3 +12,6 @@ data/
 
 # VSCode
 .vscode/
+
+
+src/staticdatagen/ember/
