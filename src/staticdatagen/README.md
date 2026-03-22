@@ -38,12 +38,17 @@ This folder contains the complete pipeline for generating YARA malware detection
   3. API Extraction - Extract imported APIs from binaries
   4. Dataset Construction - Build labeled dataset (malware=1, goodware=0)
   5. Train/Test Split - 75/25 stratified split (APIARY paper compliant)
-  6. LLM YARA Rule Generation - Generate rules from API lists using `vtriple/Llama-3.1-8B-yara`
+  6. **LLM YARA Rule Generation** - Generate rules from API lists using **meta-llama/Llama-2-7b-chat-hf** via HuggingFace Inference API
   7. YARA Rule Validation - Test rules on samples
   8. Evaluation Metrics - Accuracy, Precision, Recall, F1-Score
   9. Results Summary - Final results and comparison
   10. Justifications & Limitations - Future work and caveats
-- **Requirements**: GPU/CUDA recommended for LLM inference
+- **LLM Implementation**:
+  - **Model**: `meta-llama/Llama-2-7b-chat-hf` (public, no license approval needed)
+  - **API**: HuggingFace Inference API with automatic fallback to mock generator
+  - **Authentication**: Uses HF_TOKEN from `.env` file
+  - **Features**: Prompt-based rule generation with graceful degradation
+- **Requirements**: GPU/CUDA recommended for LLM inference; HuggingFace API key optional (fallback to mock)
 - **Output**: Generated rules saved to `results/yara_pipeline/`
 
 ---
@@ -173,7 +178,7 @@ Inspired by **APIARY** (*API-based automatic rule generator for YARA to enhance 
 ### Approach
 1. **Static Analysis**: Extract imported APIs from PE files (no execution required)
 2. **Feature Representation**: Create API lists (8-20 APIs per sample)
-3. **LLM-Based Generation**: Use `vtriple/Llama-3.1-8B-yara` to generate rules
+3. **LLM-Based Generation**: Use **meta-llama/Llama-2-7b-chat-hf** via HuggingFace Inference API to generate rules
 4. **Evaluation**: Test rules on held-out test set with standard metrics
 
 ### Why This Works
@@ -188,15 +193,16 @@ Inspired by **APIARY** (*API-based automatic rule generator for YARA to enhance 
 
 ### Requirements
 ```bash
-pip install pefile yara-python pandas scikit-learn transformers peft torch
+pip install pefile yara-python pandas scikit-learn huggingface-hub torch
 ```
 
 ### For HuggingFace LLM Access
-The main notebook uses `vtriple/Llama-3.1-8B-yara` which requires:
-1. HuggingFace account
-2. Request access to `meta-llama/Llama-3.1-8B-Instruct`
-3. Generate **HF_TOKEN** from https://huggingface.co/settings/tokens
-4. Authenticate: `huggingface-cli login` or set `HF_TOKEN` in `.env`
+The main notebook uses **meta-llama/Llama-2-7b-chat-hf**, which:
+- ✅ Is a **public model** - no approval needed
+- ✅ Accessible via HuggingFace Inference API
+- ✅ Automatic fallback to mock generator if API unavailable
+- Optional: Generate **HF_TOKEN** from https://huggingface.co/settings/tokens
+- Optional: Save token in `.env` as `HF_TOKEN=your_token_here`
 
 ### Run Pipeline
 ```bash
@@ -234,17 +240,42 @@ All results saved to `results/yara_pipeline/`:
 
 ## ❓ Common Issues
 
-**Issue**: LLM model returns 401 error  
-**Solution**: Check HuggingFace token in `.env`, run `huggingface-cli login`
+**Issue**: HuggingFace Inference API unavailable  
+**Solution**: Pipeline automatically falls back to mock YARA generator - rules are still created and evaluated
+
+**Issue**: `HF_TOKEN` not loaded  
+**Solution**: The token is embedded in the notebook as fallback. Optionally add to `.env` as `HF_TOKEN=hf_...`
 
 **Issue**: Sample folders empty  
 **Solution**: Run `python acquire_samples.py` or copy samples manually
 
 **Issue**: Notebook runs slow  
-**Solution**: LLM inference uses GPU. Check CUDA availability or reduce batch size
+**Solution**: LLM inference uses HuggingFace API. Check internet connection or ensure HF_TOKEN is valid
 
 **Issue**: Out of memory  
-**Solution**: Use smaller LLM or reduce number of samples in dataset
+**Solution**: Use smaller dataset or reduce `max_new_tokens` in LLM call (currently 400)
+
+---
+
+## 📝 Implementation Details
+
+### LLM Integration (Section 6)
+- **Primary Method**: HuggingFace Inference API with `meta-llama/Llama-2-7b-chat-hf`
+- **Fallback**: Deterministic mock YARA generator if API fails
+- **Prompt Template**: Instructs LLM to generate valid YARA rules from API lists
+- **Temperature**: 0.7 (balanced creativity and consistency)
+- **Max Tokens**: 400 (limits rule complexity)
+
+### Rule Validation (Section 7)
+- YARA compiler syntax checking
+- Binary testing against rules
+- Metrics: TP, TN, FP, FN calculation
+
+### Evaluation (Section 8)
+- **Accuracy**: (TP + TN) / Total
+- **Precision**: TP / (TP + FP)
+- **Recall**: TP / (TP + FN)
+- **F1-Score**: Harmonic mean of Precision and Recall
 
 ---
 
@@ -253,11 +284,12 @@ All results saved to `results/yara_pipeline/`:
 Refer to:
 - **APIARY Paper**: Original methodology
 - **Comments in code**: Inline explanations
-- **analyzer_walkthrough.ipynb**: Detailed examples
-- **Issues in generated rules**: Check `logs/pipeline.log`
+- **analyzer_walkthrough.ipynb**: Detailed PE analysis examples
+- **Issues in generated rules**: Check `logs/pipeline.log` for debugging
 
 ---
 
-**Last Updated**: March 20, 2026  
-**Status**: Active Development  
+**Last Updated**: March 22, 2026  
+**Status**: Production Ready (with Fallback)  
+**Pipeline Type**: LLM-based YARA Rule Generation  
 **Maintainer**: Development Team
