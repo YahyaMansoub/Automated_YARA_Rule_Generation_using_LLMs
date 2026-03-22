@@ -8,8 +8,7 @@ services:
     container_name: yara_llm_research
     image: yara-llm-generator:latest
     
-    # Mount project directories for live development
-    # Changes on host immediately reflected in container
+    # Mount project directories
     volumes:
       - ./src:/app/src
       - ./scripts:/app/scripts
@@ -17,9 +16,20 @@ services:
       - ./outputs:/app/outputs
       - ./research:/app/research
     
-    # Keep container running for interactive development
+    # Environment variables
+    environment:
+      - PYTHONUNBUFFERED=1
+      - JUPYTER_ENABLE_LAB=yes
+      # Pass through GROQ_API_KEY if set on host
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+    
+    # Port mapping for Jupyter (8888) and API (5000)
+    ports:
+      - "8888:8888"  # Jupyter
+      - "5000:5000"  # Future API
+    
+    # Interactive terminal
     stdin_open: true
     tty: true
     
-    # Working directory inside container
     working_dir: /app
