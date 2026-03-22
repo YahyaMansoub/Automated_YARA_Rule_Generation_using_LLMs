@@ -1,0 +1,231 @@
+# QUICK START - Dynamic Analysis YARA Pipeline
+
+## Pre-Flight Checklist
+
+✓ `.env` file exists in project root with `GROQ_API_KEY=your_key`
+✓ Dataset exists: `E:\datasets_ZIP\miniCAPEv2\Public_Avast_CTU_CAPEv2_Dataset_Small`
+✓ Models exist: `E:\out_family_pipeline` (vectorizer, family model, etc.)
+✓ Dependencies installed: `pip install python-dotenv joblib requests numpy pandas scikit-learn`
+
+---
+
+## Execution Order
+
+### STAGE 1: Verify Environment (Notebook 01)
+
+**File**: `src/dynamicdatagen/feature extraction/notebooks/project/01_reuse_existing_family_pipeline.ipynb`
+
+**Run cells in order:**
+1. Import pipeline
+2. Load existing models
+3. Find CAPE reports
+4. Load sample report
+5. Extract features
+6. Test family prediction
+
+**Expected Success**: Models load, features extract, family predicted with confidence
+
+---
+
+### STAGE 2: Generate YARA Rules (Notebook 02)
+
+**File**: `src/dynamicdatagen/feature extraction/notebooks/project/02_dynamic_to_yara_generation.ipynb`
+
+**Key Configuration** (in notebook):
+```python
+sample_size = min(3, len(reports))  # Change to 10, 50, etc. as needed
+```
+
+**Run cells in order:**
+1. Load models
+2. Select reports
+3. Process samples → extract features → predict family
+4. Generate YARA via Groq (will call API - monitor quota)
+5. Validate syntax
+6. Save rules to `outputs/generated_rules/`
+7. Save processing log
+8. (Optional) Aggregate by family
+
+**Expected Output**:
+- `outputs/generated_rules/*.yar` files (YARA rules)
+- `outputs/generated_rules/*.json` files (metadata)
+- `outputs/intermediate/*_log.json` (processing log)
+
+---
+
+### STAGE 3: Evaluate Rules (Notebook 03)
+
+**File**: `src/dynamicdatagen/feature extraction/notebooks/project/03_rule_validation_and_evaluation.ipynb`
+
+**Run cells in order:**
+1. Load previously generated rules
+2. Validate all rules (syntax check)
+3. Compute metrics (validity rate, complexity, etc.)
+4. Compare with existing YARA rules
+5. Compute family-specific metrics
+6. Save evaluation report
+
+**Expected Output**:
+- `outputs/evaluation/evaluation_metrics_*.json` (metrics)
+- `outputs/evaluation/detailed_evaluation_report_*.json` (full report)
+
+---
+
+## Module API Quick Reference
+
+### Loading Models
+```python
+from pipeline import get_loader
+loader = get_loader()  # Loads all existing artifacts
+```
+
+### Finding Reports
+```python
+from pipeline import find_reports, DATASET_ROOT
+reports = find_reports(DATASET_ROOT)  # List of Path objects
+```
+
+### Extracting Features
+```python
+from pipeline import extract_dynamic_features
+features = extract_dynamic_features(report_data)
+# features.binary_observable → dict of observable indicators
+```
+
+### Predicting Family
+```python
+prediction = loader.vectorize_and_predict_family(feature_list)
+# prediction.predicted_family → family name
+# prediction.confidence → float 0-1
+```
+
+### Generating YARA
+```python
+from pipeline import generate_yara_for_sample, YARAGenerationInput
+gen_input = YARAGenerationInput(sample_metadata, family_prediction, binary_features)
+yara_rule = generate_yara_for_sample(gen_input)
+```
+
+### Validating YARA
+```python
+from pipeline import validate_yara_syntax
+yara_rule = validate_yara_syntax(yara_rule)
+# yara_rule.is_valid → True/False
+# yara_rule.validation_error → error message or None
+```
+
+### Evaluating Rules
+```python
+from pipeline import evaluate_rules
+metrics = evaluate_rules(validated_rules)
+# metrics.syntax_validity_rate → 0.0-1.0
+# metrics.avg_rule_complexity → int
+```
+
+### Saving Outputs
+```python
+from pipeline import save_generated_yara, GENERATED_RULES_DIR
+output_path = save_generated_yara(yara_rule, GENERATED_RULES_DIR)
+```
+
+---
+
+## Output Directories
+
+All files saved to `src/dynamicdatagen/outputs/`:
+
+```
+outputs/
+├── generated_rules/          ← YARA rule files (.yar) + metadata (.json)
+├── intermediate/             ← Processing logs, feature dumps
+└── evaluation/               ← Metrics, comparison reports, family specs
+```
+
+---
+
+## Troubleshooting 30-Second Fixes
+
+| Problem | Fix |
+|---------|-----|
+| `GROQ_API_KEY not found` | Add to `.env` file in project root |
+| Models fail to load | Verify `E:\out_family_pipeline` exists with all `.joblib` files |
+| YARA generation fails | Check internet, verify Groq API quota |
+| Validation always fails | Install `yara-python`: `pip install yara-python` |
+| Out of memory | Reduce `sample_size` from 50 to 10 or 3 |
+| Windows path errors | Paths use `pathlib` - should auto-handle backslashes |
+
+---
+
+## Expected Performance
+
+| Task | Time |
+|------|------|
+| Load models | ~1-2 sec |
+| Extract features (1 sample) | ~50 ms |
+| Predict family (1 sample) | ~10 ms |
+| Generate YARA (1 sample) | 2-10 sec (Groq API) |
+| Validate (1 rule) | ~10 ms |
+| Full end-to-end (10 samples) | ~1-2 minutes |
+
+---
+
+## Typical Run (First Time)
+
+```
+Start: 15:00
+Stage 1 (Verify): 15:00-15:02    (~2 min)
+Stage 2 (Generate 5 rules): 15:02-15:15    (~13 min, mostly Groq latency)
+Stage 3 (Evaluate): 15:15-15:20    (~5 min)
+End: 15:20
+
+Total: ~20 minutes for first run with 5 samples
+```
+
+---
+
+## When to Iterate
+
+✓ **Prompt tuning**: After Stage 3, if rules lack features, edit `build_llm_input.py`
+✓ **Batch size**: Reduce from 5 → 3 if API quota is tight
+✓ **Public rules**: After Stage 3, add public YARA rules to compare
+✓ **Family aggregation**: After Stage 2, run optional family grouping
+
+---
+
+## Files You Can Modify
+
+| File | Purpose | Safe to Change? |
+|------|---------|-----------------|
+| `config.py` | Paths, API settings | ✓ Yes |
+| `build_llm_input.py` | LLM prompts | ✓ Yes |
+| Notebooks | Analysis, visualization | ✓ Yes |
+| `extract_dynamic_features.py` | Feature extraction logic | ⚠ Rarely |
+| Other pipeline modules | Core logic | ✗ Only if experienced |
+
+---
+
+## Common Next Steps
+
+1. **Inspect first 5 generated rules**: Check `outputs/generated_rules/`
+2. **Review metrics**: See `outputs/evaluation/evaluation_metrics_*.json`
+3. **Scale up**: Change `sample_size = 50` to process more reports
+4. **Aggregate families**: Use Stage 2 optional cell to group by family
+5. **Compare against public YARA**: Drop public rules in new folder, update notebook
+
+---
+
+## Remember
+
+- Pipeline only **adds** to `dynamicdatagen/`, does not modify existing code
+- All output is in `outputs/` subdirectories with timestamps
+- Notebooks are step-by-step; run cells in order
+- Groq API calls consume quota; test with small samples first
+- Models are reused; no retraining happens
+
+---
+
+**Status**: ✓ Pipeline ready to run
+**Next**: Open Stage 1 notebook and start
+
+---
+Last updated: 2026-03-22

@@ -227,6 +227,127 @@ docker-compose up
 
 ---
 
+## Dynamic Analysis Pipeline (NEW)
+
+The Docker setup now supports the **dynamic analysis pipeline** for generating YARA rules from CAPE (Cuckoo Automated Analysis Platform) reports.
+
+### Prerequisites
+
+Before running the dynamic pipeline, you need:
+
+1. **CAPE Dataset** - Dynamic analysis reports
+   - Location: `E:\datasets_ZIP\miniCAPEv2\Public_Avast_CTU_CAPEv2_Dataset_Small` (Windows)
+   - Or modify as needed for your system
+
+2. **Trained Models** - Pre-trained feature extractors and classifiers
+   - Location: `E:\out_family_pipeline` (Windows)
+   - Required files:
+     - `count_vectorizer.joblib`
+     - `vectorizer.joblib`
+     - `logreg_family_model.joblib`
+     - `svd_100.joblib`, `kmeans_k.joblib`
+     - `top_tokens_per_family.json`
+     - `llm_bundles_family.json`
+     - etc.
+
+3. **GROQ API Key** - Already configured in `.env`
+
+### Setup for Docker
+
+Edit `docker-compose.yml` to mount your external datasets:
+
+**Windows Example:**
+```yaml
+volumes:
+  - ./src:/app/src
+  - ./scripts:/app/scripts
+  - ./data:/app/data
+  - ./outputs:/app/outputs
+  - ./research:/app/research
+  # Add these lines:
+  - E:\datasets_ZIP\miniCAPEv2:/app/data/cape_dataset
+  - E:\out_family_pipeline:/app/data/trained_models
+```
+
+**Linux/Mac Example:**
+```yaml
+volumes:
+  # ... existing volumes ...
+  - /mnt/datasets/cape:/app/data/cape_dataset
+  - /mnt/datasets/models:/app/data/trained_models
+```
+
+### Running Dynamic Pipeline
+
+#### Option 1: Jupyter Notebooks (Recommended for Development)
+
+```bash
+docker-compose run --rm yara-generator dynamic-notebook
+# Or using Make:
+make dynamic
+```
+
+Navigate to: `src/dynamicdatagen/feature extraction/notebooks/project/`
+
+**Run notebooks in order:**
+1. `01_reuse_existing_family_pipeline.ipynb` - Load & verify models
+2. `02_dynamic_to_yara_generation.ipynb` - Generate YARA rules from CAPE reports
+3. `03_rule_validation_and_evaluation.ipynb` - Validate & evaluate rules
+
+#### Option 2: Direct Script (if available)
+
+```bash
+docker-compose run --rm yara-generator bash
+cd src/dynamicdatagen
+python -m pipeline.generate_yara  # or your entry point
+```
+
+### Output
+
+Generated outputs are automatically saved to:
+
+```
+./outputs/
+├── generated_rules/
+│   ├── *.yar        # Generated YARA rule files
+│   └── *.json       # Rule metadata
+├── intermediate/
+│   └── *_log.json   # Processing logs
+└── evaluation/
+    └── *.json       # Evaluation metrics
+```
+
+### Troubleshooting Dynamic Pipeline
+
+**Models not found:**
+```
+Error: FileNotFoundError: [Errno 2] No such file or directory: '/app/data/trained_models/...'
+```
+
+Solution: Verify volume mounts in `docker-compose.yml` match your actual paths
+
+**Dataset not found:**
+```
+Error: No reports found at /app/data/cape_dataset
+```
+
+Solution: Check `CAPE_DATASET_PATH` in `docker-compose.yml`
+
+**Running without external datasets:**
+
+If you don't have external datasets, use the interactive shell to develop locally:
+```bash
+docker-compose run --rm yara-generator bash
+cd src/dynamicdatagen
+python
+>>> from pipeline import config
+>>> print(config.DATASET_ROOT)
+```
+
+Then adjust paths as needed for your environment.
+
+---
+
 ## Advanced: Building for Production
 
 For deployment (not for development):

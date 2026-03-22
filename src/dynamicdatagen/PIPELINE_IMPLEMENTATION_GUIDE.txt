@@ -1,0 +1,345 @@
+# Dynamic Analysis YARA Generation Pipeline - Implementation Summary
+
+## Overview
+Comprehensive pipeline for generating YARA rules from dynamic CAPE sandbox analysis using existing trained family models and Groq LLM integration.
+
+---
+
+## Directory Structure
+
+```
+dynamicdatagen/
+├── pipeline/
+│   ├── __init__.py
+│   ├── config.py                          # Configuration and paths
+│   ├── schemas.py                         # Data class definitions
+│   ├── io_utils.py                        # File I/O utilities
+│   ├── load_reports.py                    # CAPE report loading
+│   ├── reuse_models.py                    # Model artifact reuse
+│   ├── extract_dynamic_features.py        # Feature extraction
+│   ├── build_llm_input.py                 # LLM prompt construction
+│   ├── groq_client.py                     # Groq API integration
+│   ├── generate_yara.py                   # YARA rule generation
+│   ├── validate_yara.py                   # YARA syntax validation
+│   └── evaluate_rules.py                  # Rule evaluation metrics
+│
+├── feature extraction/notebooks/project/
+│   ├── 01_reuse_existing_family_pipeline.ipynb       # Model verification
+│   ├── 02_dynamic_to_yara_generation.ipynb           # Core pipeline
+│   └── 03_rule_validation_and_evaluation.ipynb       # Evaluation
+│
+└── outputs/
+    ├── generated_rules/                   # Output YARA files
+    ├── intermediate/                      # Processing logs/artifacts
+    └── evaluation/                        # Evaluation metrics/reports
+```
+
+---
+
+## Execution Order (Step by Step)
+
+### Quick Start Checklist
+
+1. **Verify Environment**
+   - Ensure `.env` file in project root contains: `GROQ_API_KEY=your_key_here`
+   - Ensure Windows paths are correct in `config.py`:
+     - `DATASET_ROOT`: `E:\datasets_ZIP\miniCAPEv2\Public_Avast_CTU_CAPEv2_Dataset_Small`
+     - `TRAINED_MODELS_PATH`: `E:\out_family_pipeline`
+
+2. **Install Dependencies**
+   ```bash
+   pip install python-dotenv joblib requests numpy pandas scikit-learn
+   ```
+   Optional (for YARA validation):
+   ```bash
+   pip install yara-python
+   ```
+
+3. **Run Notebooks in Order**
+
+   **Notebook 01: Verify Model Setup**
+   - Path: `src/dynamicdatagen/feature extraction/notebooks/project/01_reuse_existing_family_pipeline.ipynb`
+   - Purpose: Verify all trained models load, test feature extraction, confirm family prediction
+   - Expected output: Confirmation that models and data pipeline work
+   - Time: ~2-5 minutes
+
+   **Notebook 02: Generate YARA Rules**
+   - Path: `src/dynamicdatagen/feature extraction/notebooks/project/02_dynamic_to_yara_generation.ipynb`
+   - Purpose: Load samples, extract features, predict families, generate YARA via Groq
+   - Configuration in notebook:
+     - Change `sample_size = min(3, len(reports))` to control number of samples
+     - Adjust temperature/max_tokens in generation calls if needed
+   - Expected output: `.yar` files in `dynamicdatagen/outputs/generated_rules/`
+   - Time: ~5-15 minutes (depends on Groq API latency)
+
+   **Notebook 03: Validate & Evaluate**
+   - Path: `src/dynamicdatagen/feature extraction/notebooks/project/03_rule_validation_and_evaluation.ipynb`
+   - Purpose: Validate rule syntax, compute metrics, compare with existing rules
+   - Expected output: Evaluation metrics JSON, comparison reports
+   - Time: ~2-5 minutes
+
+---
+
+## Module Reference
+
+### Core Modules
+
+#### `config.py`
+- Centralized configuration for paths, API keys, batch sizes
+- **Key variables**: `DATASET_ROOT`, `TRAINED_MODELS_PATH`, `GROQ_API_KEY`
+- **Windows paths**: All use `pathlib.Path()` for OS compatibility
+
+#### `schemas.py`
+- Data classes: `DynamicFeatures`, `SampleMetadata`, `FamilyPrediction`, `YARAGenerationInput`, `GeneratedYARA`, `EvaluationMetrics`
+- Properties for binary-observable vs. runtime-only feature separation
+
+#### `load_reports.py`
+- `find_reports()`: Recursively locate CAPE JSON files
+- `load_report()`: Safe JSON loading with error handling
+- `extract_metadata()`: Robust extraction of sample info (SHA256, family, timestamp)
+
+#### `reuse_models.py`
+- `ModelArtifactLoader`: Loads vectorizer, family model, bundles without retraining
+- `vectorize_and_predict_family()`: One-step feature vectorization and family prediction
+- `get_family_bundle()`: Access to family-specific context
+
+#### `extract_dynamic_features.py`
+- `extract_dynamic_features()`: Main entry point
+- Extracts: URLs, domains, IPs, mutexes, files, registry, services, commands, PE features
+- Separates binary-observable from runtime-only automatically
+
+#### `build_llm_input.py`
+- `build_yara_llm_prompt()`: Constructs prompt for single sample
+- `build_bulk_yara_llm_prompt()`: Prompt for aggregated family rules
+- Focuses LLM on file-observable indicators
+
+#### `groq_client.py`
+- `GroqClient`: API wrapper with error handling
+- Loads key from `.env`, configurable model/temperature
+- Timeout protection (60s default)
+
+#### `generate_yara.py`
+- `generate_yara_for_sample()`: Generate rule for single sample
+- `generate_yara_for_family()`: Generate aggregated family rules
+- Complexity estimation and rule parsing
+
+#### `validate_yara.py`
+- `validate_yara_syntax()`: Try yara-python first, fallback to CLI
+- `validate_batch()`: Batch validation
+- Returns original object with validation results attached
+
+#### `evaluate_rules.py`
+- `evaluate_rules()`: Compute syntax validity, complexity, indicator coverage
+- `compare_with_existing_rules()`: String overlap analysis
+- `compute_family_specificity()`: Family-level metrics
+
+#### `io_utils.py`
+- `save_generated_yara()`: Save rule + metadata JSON
+- `save_evaluation_metrics()`: Save metrics JSON
+- `save_intermediate_report()`: Save any intermediate data
+- All to `outputs/` subdirectories with timestamps
+
+---
+
+## Configuration Reference
+
+### Environment Variables (`.env`)
+```
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+### Key Paths (in `config.py`)
+```python
+DATASET_ROOT = Path(r"E:\datasets_ZIP\miniCAPEv2\Public_Avast_CTU_CAPEv2_Dataset_Small")
+TRAINED_MODELS_PATH = Path(r"E:\out_family_pipeline")
+
+OUTPUT_DIR = DYNAMICDATAGEN_ROOT / "outputs"
+GENERATED_RULES_DIR = OUTPUT_DIR / "generated_rules"
+INTERMEDIATE_DIR = OUTPUT_DIR / "intermediate"
+EVALUATION_DIR = OUTPUT_DIR / "evaluation"
+```
+
+### Groq Settings (in `config.py`)
+```python
+GROQ_MODEL = "mixtral-8x7b-32768"
+```
+
+---
+
+## Workflow
+
+### Pipeline Flow
+
+```
+CAPE Report JSON
+    ↓
+load_reports.load_report()
+    ↓
+extract_metadata() → SampleMetadata
+    ↓
+extract_dynamic_features() → DynamicFeatures
+    ↓
+ModelArtifactLoader.vectorize_and_predict_family() → FamilyPrediction
+    ↓
+build_yara_llm_prompt() → LLM Input
+    ↓
+GroqClient.generate() → Raw YARA Text
+    ↓
+validate_yara_syntax() → GeneratedYARA (is_valid=True/False)
+    ↓
+evaluate_rules() → EvaluationMetrics
+    ↓
+compare_with_existing_rules() → Comparison Report
+    ↓
+save_generated_yara() → .yar + .json files
+```
+
+### Key Decisions in Design
+
+1. **Binary-Observable Focus**: `DynamicFeatures.binary_observable` property ensures only file-scannable indicators reach LLM
+2. **No Retraining**: `ModelArtifactLoader` reuses existing artifacts; validation fails clearly if missing
+3. **Modular Prompting**: `build_llm_input.py` separates prompt construction from generation
+4. **Flexible Validation**: Tries `yara-python` first, falls back to CLI
+5. **Structured Output**: All results saved as JSON + YARA for traceability
+
+---
+
+## Extending the Pipeline
+
+### Adding a New Sample Source
+1. Create loader in `load_reports.py` following `load_report()` pattern
+2. Ensure it returns dict with `behavior` and `static` keys (optional, robust to missing)
+3. Use in notebooks with filtered paths
+
+### Adding a New Feature Extractor
+1. Add function to `extract_dynamic_features.py`
+2. Append results to appropriate list in `DynamicFeatures`
+3. Update `binary_observable` property if applicable
+
+### Changing LLM Provider
+1. Create new client in separate module (or modify `groq_client.py`)
+2. Update `generate_yara.py` imports
+3. Ensure response parsing handles different API formats
+
+### Integrating Public YARA Rules
+1. Place rules in a folder (e.g., `E:\public_yara_rules`)
+2. In notebook or evaluation code, call `compare_with_existing_rules(rules, Path(...))`
+3. Results show string overlap and family-level comparisons
+
+---
+
+## Troubleshooting
+
+### Models Won't Load
+- Check `TRAINED_MODELS_PATH` exists and contains all `.joblib` files
+- Verify vectorizer and model are compatible (same feature dimension)
+
+### GROQ API Fails
+- Verify `GROQ_API_KEY` is set in `.env`
+- Check internet connectivity
+- Confirm API key is valid (test via curl/Postman first if needed)
+
+### YARA Validation Fails
+- If both yara-python and CLI fail: Install `yara` package via system package manager or from source
+- Common syntax issues: mismatched quotes, missing rule name, unclosed braces
+- Check LLM output more carefully; may need prompt adjustment
+
+### Out of Memory
+- Reduce `sample_size` in notebooks
+- Process families in smaller batches
+- Vectorizer may be large; consider using memory-mapped arrays
+
+### Windows Path Issues
+- All paths use `pathlib.Path` - should handle backslashes correctly
+- If issues persist, check `config.py` and update path strings to raw strings: `r"C:\..."`
+
+---
+
+## Performance Notes
+
+- **Report Loading**: ~50-100ms per report (depends on size)
+- **Feature Extraction**: ~20-50ms per report
+- **Family Prediction**: ~10ms per sample (vectorized)
+- **YARA Generation**: 2-10 seconds per sample (Groq API latency)
+- **YARA Validation**: ~5-20ms per rule (yara-python) or ~100-500ms (CLI)
+
+For 50 samples: ~2-10 minutes end-to-end
+
+---
+
+## Output Examples
+
+### Generated YARA File (`outputs/generated_rules/*.yar`)
+```yara
+rule Trojan_Win32_Agent_Family {
+    meta:
+        description = "Trojan.Win32.Agent detected through dynamic analysis"
+        source = "Dynamic CAPE Analysis"
+    strings:
+        $s1 = "cmd.exe" nocase
+        $s2 = "HKLM\\Software\\Microsoft\\Windows" nocase
+        $s3 = "mutex_obj_123" nocase
+    condition:
+        3 of them
+}
+```
+
+### Metadata File (`outputs/generated_rules/*.json`)
+```json
+{
+  "rule_file": "...",
+  "predicted_family": "Trojan.Win32.Agent",
+  "sample_sha256": "06e02b3d...",
+  "source_report": "1064c5d678d7aa358ce5872c74f156fe4bdde53679278a269467a951529c4480.json",
+  "generation_timestamp": "2026-03-22T15:50:00",
+  "is_valid": true,
+  "validation_error": null,
+  "rule_complexity": 8
+}
+```
+
+### Evaluation Report (`outputs/evaluation/evaluation_metrics_*.json`)
+```json
+{
+  "total_rules": 5,
+  "valid_syntax": 4,
+  "syntax_validity_rate": 0.8,
+  "avg_rule_complexity": 7.5,
+  "rules_with_urls": 3,
+  "rules_with_domains": 4,
+  "rules_with_mutexes": 2,
+  "rules_with_registry": 3,
+  "timestamp": "2026-03-22T15:52:00"
+}
+```
+
+---
+
+## Important: Before Running
+
+1. **Backup existing work** in dynamicdatagen (this only adds, doesn't delete)
+2. **Test with small sample** (first 3 reports) before scaling
+3. **Monitor Groq API quota** - each generation call consumes tokens
+4. **Have internet connectivity** for Groq API calls
+5. **Verify disk space** for outputs (~1-10MB for 50 rules)
+
+---
+
+## Next Steps After Pipeline Completion
+
+1. **Review generated rules**: Check quality and coverage
+2. **Integrate public YARA bank**: Download known-good rules and compare
+3. **Tune LLM prompts**: Adjust `build_llm_input.py` for better specificity
+4. **Batch processing**: Scale to full dataset if satisfied with results
+5. **Family aggregation**: Group samples by family, generate consensus rules
+6. **Comparison analysis**: Use evaluation metrics to assess value-add of dynamic analysis
+
+---
+
+## Support and Debugging
+
+For issues or modifications:
+1. Check module docstrings and function signatures
+2. Review notebook comments for cell-by-cell explanations
+3. Examine output JSON files for diagnostic information
+4. Reduce sample size for faster iteration during development
